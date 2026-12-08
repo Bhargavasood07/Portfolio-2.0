@@ -292,29 +292,31 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Shared GPU reveal helper (transform + opacity only)
     const setupScrollReveals = (yOffset, duration, withScale = false) => {
-      const revealEls = gsap.utils.toArray(".reveal");
-      gsap.set(revealEls, {
-        opacity: 0,
-        y: yOffset,
-        scale: withScale ? 0.96 : 1
-      });
+      const revealEls = gsap.utils.toArray(".reveal").filter((el) => !el.classList.contains("is-visible"));
+      if (revealEls.length) {
+        gsap.set(revealEls, {
+          opacity: 0,
+          y: yOffset,
+          scale: withScale ? 0.96 : 1
+        });
 
-      ScrollTrigger.batch(revealEls, {
-        start: "top 91%",
-        once: true,
-        onEnter: (batch) => {
-          batch.forEach((el) => el.classList.add("is-visible"));
-          gsap.to(batch, {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            duration,
-            stagger: 0.085,
-            ease: "power3.out",
-            clearProps: "transform"
-          });
-        }
-      });
+        ScrollTrigger.batch(revealEls, {
+          start: "top 91%",
+          once: true,
+          onEnter: (batch) => {
+            batch.forEach((el) => el.classList.add("is-visible"));
+            gsap.to(batch, {
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              duration,
+              stagger: 0.085,
+              ease: "power3.out",
+              clearProps: "transform"
+            });
+          }
+        });
+      }
 
       // Cascade skill chips inside Bento stack
       const bentoChips = gsap.utils.toArray(".bento-wide .skill-chip");
@@ -734,6 +736,10 @@ document.addEventListener("DOMContentLoaded", () => {
     mm.add("(max-width: 768px), (pointer: coarse)", () => {
       setupScrollReveals(18, 0.55, false);
     });
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => ScrollTrigger.refresh());
+    }
   } else if ("IntersectionObserver" in window) {
     const revealObserver = new IntersectionObserver(
       (entries) => {
