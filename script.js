@@ -772,7 +772,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const visibleCards = [];
         projectCards.forEach((card) => {
-          const matches = filter === "all" || card.dataset.category === filter;
+          const categories = (card.dataset.category || "").split(/\s+/).filter(Boolean);
+          const matches = filter === "all" || categories.includes(filter);
           card.classList.toggle("is-filtered-out", !matches);
           if (matches) {
             card.classList.add("is-visible");

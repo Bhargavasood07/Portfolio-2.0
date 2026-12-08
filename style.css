@@ -1735,6 +1735,20 @@ main, .footer {
 }
 
 /* Ambient Visual Palettes */
+.art-fintech {
+  background:
+    radial-gradient(circle at 75% 20%, rgba(200, 241, 105, 0.2), transparent 38%),
+    radial-gradient(circle at 20% 80%, rgba(103, 232, 249, 0.14), transparent 40%),
+    linear-gradient(145deg, #0F171A, #12121E 60%, #101614);
+}
+
+.art-catalyst {
+  background:
+    radial-gradient(circle at 25% 20%, rgba(139, 124, 255, 0.24), transparent 42%),
+    radial-gradient(circle at 80% 78%, rgba(200, 241, 105, 0.14), transparent 40%),
+    linear-gradient(145deg, #131122, #0F141D);
+}
+
 .art-satya {
   background:
     radial-gradient(circle at 75% 20%, rgba(103, 232, 249, 0.2), transparent 36%),
