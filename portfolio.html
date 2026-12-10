@@ -3,961 +3,989 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#09090B">
-  <meta name="description" content="Bhargava Sood — AI &amp; Data Science student focused on machine learning, data analytics, Python, and thoughtful web experiences.">
-  <meta property="og:title" content="Bhargava Sood — AI &amp; Data Science">
-  <meta property="og:description" content="Building useful things with data, machine learning, and code.">
-  <meta property="og:type" content="website">
-  <title>Bhargava Sood — AI &amp; Data Science</title>
+  <meta name="theme-color" content="#F4F2EC">
+  <title>Bhargava Sood — AI &amp; Data Science Portfolio</title>
+  <meta name="description" content="AI and Data Science student portfolio featuring machine-learning, data-analysis and web-development projects by Bhargava Sood in Delhi, India.">
+  <link rel="canonical" href="https://portfoliobhargavasood.vercel.app/">
 
-  <!-- Fonts: Syne (Display), Plus Jakarta Sans (Body), JetBrains Mono (Telemetry) -->
+  <!-- Open Graph & Social Preview -->
+  <meta property="og:title" content="Bhargava Sood — AI &amp; Data Science Portfolio">
+  <meta property="og:description" content="AI and Data Science student portfolio featuring machine-learning, data-analysis and web-development projects by Bhargava Sood in Delhi, India.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://portfoliobhargavasood.vercel.app/">
+  <meta property="og:image" content="https://portfoliobhargavasood.vercel.app/Photos/bhargava-photo.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bhargava Sood — AI &amp; Data Science Portfolio">
+  <meta name="twitter:description" content="AI and Data Science student portfolio featuring machine-learning, data-analysis and web-development projects by Bhargava Sood.">
+  <meta name="twitter:image" content="https://portfoliobhargavasood.vercel.app/Photos/bhargava-photo.jpg">
+
+  <!-- Fonts: Strictly 2 families (Syne + Manrope) with swap -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="Photos/Bhargava%20photo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="Photos/bhargava-photo.webp" type="image/webp">
 
   <link rel="stylesheet" href="style.css">
+
+  <!-- Verified Person Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Bhargava Sood",
+    "url": "https://portfoliobhargavasood.vercel.app/",
+    "email": "mailto:bhargavasood5@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Noida",
+      "addressRegion": "Uttar Pradesh",
+      "addressCountry": "IN"
+    },
+    "alumniOf": {
+      "@type": "EducationalOrganization",
+      "name": "JIMS Engineering Management Technical Campus, Greater Noida"
+    },
+    "knowsAbout": [
+      "Artificial Intelligence",
+      "Data Science",
+      "Machine Learning",
+      "Data Analytics",
+      "Python",
+      "Frontend Web Development"
+    ],
+    "sameAs": [
+      "https://github.com/Bhargavasood07",
+      "https://www.linkedin.com/in/bhargava-sood-5134b2306",
+      "https://x.com/BhargavaSo95996",
+      "https://www.youtube.com/@BhargavaSood-e2j",
+      "https://www.youtube.com/@SnapEDcodeCampus"
+    ]
+  }
+  </script>
 </head>
 <body>
-  <!-- Architectural Noise, Global Grid, Neural Canvas & Ambient Glow Layers -->
-  <div class="ambient-canvas" aria-hidden="true">
-    <div class="bg-grid-global"></div>
-    <canvas class="bg-constellation" id="bgCanvas"></canvas>
-    <div class="ambient-orb ambient-orb-1"></div>
-    <div class="ambient-orb ambient-orb-2"></div>
-    <div class="ambient-orb ambient-orb-3"></div>
-    <div class="noise-overlay"></div>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- 2px Top Reading Progress Line -->
+  <div class="top-progress" aria-hidden="true">
+    <span class="top-progress-bar" id="topProgress"></span>
   </div>
 
-  <!-- Scroll Progress Bar -->
-  <div class="scroll-progress" aria-hidden="true">
-    <span class="scroll-progress-bar" id="scrollProgress"></span>
-  </div>
-
-  <!-- Preloader Curtain -->
-  <div class="preloader" id="preloader" aria-hidden="true">
-    <div class="preloader-inner">
-      <div class="preloader-top">
-        <span class="preloader-tag">PORTFOLIO // 2026</span>
-        <span class="preloader-percent" id="preloaderPercent">00%</span>
-      </div>
-      <div class="preloader-mark">BS<span>.</span></div>
-      <div class="preloader-track">
-        <span class="preloader-bar" id="preloaderBar"></span>
-      </div>
-      <div class="preloader-caption">Initializing intelligent experiences</div>
-    </div>
-  </div>
-
-  <!-- Floating Glass Navbar -->
-  <header class="topbar-wrap">
-    <nav class="topbar" aria-label="Main navigation">
-      <a class="brand" href="#home" aria-label="Bhargava Sood home">
-        <span class="brand-mark">BS</span>
-        <span class="brand-word">BHARGAVA<span class="accent">.</span></span>
+  <!-- Fixed Header Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="Bhargava Sood — Home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Bhargava Sood</span>
       </a>
 
-      <ul class="nav-links" id="navLinks">
-        <li><a class="nav-link active" href="#home">Home</a></li>
-        <li><a class="nav-link" href="#about">About</a></li>
-        <li><a class="nav-link" href="#journey">Journey</a></li>
-        <li><a class="nav-link" href="#skills">Skills</a></li>
-        <li><a class="nav-link" href="#projects">Projects</a></li>
-        <li><a class="nav-link" href="#resume">Resume</a></li>
-      </ul>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul class="nav-list" id="navList">
+          <li><a class="nav-link" href="#about">About</a></li>
+          <li><a class="nav-link" href="#journey">Journey</a></li>
+          <li><a class="nav-link" href="#skills">Skills</a></li>
+          <li><a class="nav-link" href="#featured-work">Work</a></li>
+          <li><a class="nav-link" href="#resume">Resume</a></li>
+          <li><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
 
-      <div class="nav-right">
-        <a class="button button-primary nav-cta magnetic" href="#contact">
-          <span class="btn-label">Let's Talk</span>
-          <span class="button-arrow" aria-hidden="true">↗</span>
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="ref/Bhargava_Sood_Resume%20(1).pdf" target="_blank" rel="noopener">
+          View Resume <span aria-hidden="true">↗</span>
         </a>
-        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navList">
           <span></span>
           <span></span>
         </button>
       </div>
-    </nav>
+    </div>
   </header>
 
-  <main>
-    <!-- Hero Section (100dvh) -->
+  <main id="main">
+    <!-- 1. HERO -->
     <section class="hero" id="home">
-      <div class="hero-grid" aria-hidden="true"></div>
-      <div class="hero-orbit" aria-hidden="true"><span></span><span></span></div>
-      <div class="hero-spotlight" aria-hidden="true"></div>
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="container hero-container">
+        <div class="hero-grid-layout">
+          <div class="hero-copy">
+            <div class="hero-eyebrow hero-stagger">
+              <span class="data-origin-dot" aria-hidden="true"></span>
+              <span>AI &amp; Data Science Student · Delhi, India</span>
+            </div>
 
-      <div class="container hero-layout">
-        <div class="hero-copy">
-          <div class="availability hero-anim">
-            <span class="availability-dot" aria-hidden="true"></span>
-            <span>Available for Opportunities</span>
+            <h1 class="hero-headline" aria-label="Ideas into intelligent experiences.">
+              <span class="mask-line"><span class="mask-inner hero-line">Ideas into</span></span>
+              <span class="mask-line"><span class="mask-inner hero-line"><span class="accent-cobalt">intelligent</span></span></span>
+              <span class="mask-line"><span class="mask-inner hero-line">experiences.</span></span>
+            </h1>
+
+            <p class="hero-lead hero-stagger">
+              I build machine-learning, data-analysis and web projects that turn complex information into useful digital experiences.
+            </p>
+
+            <div class="hero-focus-row hero-stagger">
+              <span class="focus-label">Currently exploring</span>
+              <span class="focus-rotator" aria-live="polite">
+                <strong id="typedWord">Machine Learning</strong>
+              </span>
+            </div>
+
+            <div class="hero-ctas hero-stagger">
+              <a class="btn btn-primary" href="#featured-work">
+                View Selected Work <span aria-hidden="true">↗</span>
+              </a>
+              <a class="btn btn-outline" href="ref/Bhargava_Sood_Resume%20(1).pdf" target="_blank" rel="noopener">
+                View Resume <span aria-hidden="true">↓</span>
+              </a>
+            </div>
+
+            <p class="hero-availability hero-stagger">
+              <span class="avail-dot" aria-hidden="true"></span>
+              Available for internships, entry-level roles and meaningful collaborations.
+            </p>
           </div>
 
-          <h1 class="hero-title" aria-label="Ideas into intelligent experiences.">
-            <span class="line-mask"><span class="line-inner hero-line">Ideas into</span></span>
-            <span class="line-mask"><span class="line-inner hero-line"><span class="highlight">intelligent</span></span></span>
-            <span class="line-mask"><span class="line-inner hero-line outline">experiences.</span></span>
-          </h1>
-
-          <p class="hero-lead hero-anim">
-            I'm <strong>Bhargava Sood</strong> — an AI &amp; Data Science student focused on machine learning, data analytics and clean web interfaces.
-          </p>
-
-          <p class="hero-typed hero-anim">
-            <span class="typed-prefix">Currently exploring</span>
-            <span class="typed-slot"><strong id="typedWord">Machine Learning</strong></span>
-            <span class="cursor-blink" aria-hidden="true">_</span>
-          </p>
-
-          <div class="hero-actions hero-anim">
-            <a class="button button-primary magnetic" href="#projects">
-              <span class="btn-label">Explore my work</span>
-              <span class="button-arrow" aria-hidden="true">↗</span>
-            </a>
-            <a class="button button-ghost magnetic" href="ref/Bhargava_Sood_Resume%20(1).pdf" target="_blank" rel="noopener">
-              <span class="btn-label">View resume</span>
-              <span class="button-arrow" aria-hidden="true">↓</span>
-            </a>
-          </div>
-
-          <div class="hero-meta hero-anim">
-            <span><i class="meta-dot" aria-hidden="true"></i> AI &amp; Data Science</span>
-            <span><i class="meta-dot" aria-hidden="true"></i> Delhi, India</span>
-            <span><i class="meta-dot" aria-hidden="true"></i> 08 selected projects</span>
+          <div class="hero-portrait-col">
+            <figure class="portrait-frame" id="heroPortrait">
+              <div class="portrait-clip">
+                <picture>
+                  <source srcset="Photos/bhargava-photo.webp" type="image/webp">
+                  <img
+                    src="Photos/bhargava-photo.jpg"
+                    alt="Portrait of Bhargava Sood, AI and Data Science student"
+                    width="800"
+                    height="1071"
+                    fetchpriority="high"
+                    decoding="async"
+                  >
+                </picture>
+              </div>
+              <figcaption class="portrait-meta">
+                <span>Bhargava Sood</span>
+                <span class="meta-sep">·</span>
+                <span>08 Projects</span>
+                <span class="meta-sep">·</span>
+                <span>Graduating 2028</span>
+              </figcaption>
+            </figure>
           </div>
         </div>
 
-        <aside class="hero-visual-col hero-anim" aria-label="Profile card">
-          <div class="hero-card glass tilt-card" id="heroCard">
-            <div class="hero-card-glow" aria-hidden="true"></div>
-            <div class="hero-photo">
-              <img src="Photos/Bhargava%20photo.png" alt="Portrait of Bhargava Sood" fetchpriority="high" decoding="async">
-              <div class="photo-sheen" aria-hidden="true"></div>
-              <div class="photo-caption">
-                <span class="caption-tag">28.5355° N · 77.3910° E</span>
-                <strong>Bhargava Sood</strong>
-                <span class="caption-sub">Machine Learning · Data Analytics · Web</span>
-              </div>
-            </div>
-            <div class="hero-card-foot">
-              <span>Building with purpose</span>
-              <b>01 / 26</b>
-            </div>
+        <!-- Follow the Data: Origin Rail -->
+        <div class="hero-bottom-bar">
+          <div class="data-thread-hero" aria-hidden="true">
+            <span class="data-dot-moving" id="heroDataDot"></span>
+            <span class="data-line-vertical" id="heroDataLine"></span>
           </div>
-        </aside>
+          <a class="scroll-indicator" id="scrollIndicator" href="#snapshot" aria-label="Scroll to recruiter snapshot">
+            <span>Scroll to follow the data</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+        </div>
       </div>
-
-      <a class="scroll-cue hero-anim" href="#about" aria-label="Scroll to about section">
-        <span class="scroll-cue-line" aria-hidden="true"></span>
-        <span>Scroll to explore</span>
-      </a>
     </section>
 
-    <!-- Editorial Marquee Strip -->
-    <div class="marquee-strip" aria-hidden="true">
-      <div class="marquee-track">
-        <span>Artificial Intelligence</span><i class="marquee-sep">✦</i>
-        <span>Machine Learning</span><i class="marquee-sep">✦</i>
-        <span>Data Analytics</span><i class="marquee-sep">✦</i>
-        <span>Python &amp; SQL</span><i class="marquee-sep">✦</i>
-        <span>Frontend Architecture</span><i class="marquee-sep">✦</i>
-        <span>NLP &amp; RAG Systems</span><i class="marquee-sep">✦</i>
-        <span>Artificial Intelligence</span><i class="marquee-sep">✦</i>
-        <span>Machine Learning</span><i class="marquee-sep">✦</i>
-        <span>Data Analytics</span><i class="marquee-sep">✦</i>
-        <span>Python &amp; SQL</span><i class="marquee-sep">✦</i>
-        <span>Frontend Architecture</span><i class="marquee-sep">✦</i>
-        <span>NLP &amp; RAG Systems</span><i class="marquee-sep">✦</i>
+    <!-- 2. RECRUITER SNAPSHOT -->
+    <section class="snapshot-section" id="snapshot" aria-label="Recruiter quick snapshot">
+      <div class="container">
+        <div class="data-node-header" aria-hidden="true">
+          <span class="data-node"></span>
+          <span class="data-connector-h"></span>
+        </div>
+        <dl class="snapshot-grid">
+          <div class="snapshot-item snap-reveal">
+            <dt>Degree Track</dt>
+            <dd>B.Tech AI &amp; Data Science</dd>
+          </div>
+          <div class="snapshot-item snap-reveal">
+            <dt>Expected Graduation</dt>
+            <dd>2028</dd>
+          </div>
+          <div class="snapshot-item snap-reveal">
+            <dt>Location</dt>
+            <dd>Delhi, India</dd>
+          </div>
+          <div class="snapshot-item snap-reveal">
+            <dt>Selected Work</dt>
+            <dd>08 Verified Projects</dd>
+          </div>
+          <div class="snapshot-item snap-reveal">
+            <dt>Core Focus</dt>
+            <dd>ML &amp; Data Analytics</dd>
+          </div>
+          <div class="snapshot-item snap-reveal">
+            <dt>Availability</dt>
+            <dd class="status-open">Open to Opportunities</dd>
+          </div>
+        </dl>
       </div>
-    </div>
+    </section>
 
-    <!-- 01 — Bento Grid About & Skills -->
+    <!-- 3. ABOUT -->
     <section class="section" id="about">
-      <div class="container">
-        <div class="section-heading reveal">
-          <div>
-            <span class="section-kicker">01 — A little about me</span>
-            <h2>Curious by nature.<br><span class="accent">Driven by data.</span></h2>
-          </div>
-          <p>From exploring patterns in datasets to building useful digital products, I enjoy turning learning into things people can actually use.</p>
+      <div class="container editorial-two-col">
+        <div class="col-left">
+          <span class="section-index">01 — About</span>
+          <h2>Curious by nature.<br>Driven by data.</h2>
+
+          <aside class="ist-panel" aria-label="Location and availability telemetry">
+            <div class="ist-row">
+              <span class="ist-label">Local Time · Delhi / Noida</span>
+              <span class="ist-clock" id="localClock">--:--:--</span>
+            </div>
+            <p class="ist-note">Open to internships, entry-level roles, and technical collaborations.</p>
+          </aside>
         </div>
 
-        <div class="about-grid">
-          <article class="bento bento-intro glass spotlight-card reveal">
-            <div class="bento-head">
-              <span class="micro-label">The person behind the projects</span>
-              <span class="bento-badge">AI &amp; DS</span>
-            </div>
-            <h3>A quick intro about me</h3>
-            <p>Hello! I'm <strong>Bhargava Sood</strong>, a <strong>Machine Learning Engineer and Data Analyst</strong> passionate about building responsive and user-friendly digital experiences. I specialize in <strong>Artificial Intelligence and Data Science</strong> but also have experience with <strong>Python, SQL, Machine Learning Algorithms, Data Visualization, Photography and Videography</strong>.</p>
-            <p>When I'm not coding, you can find me <strong>reading a tech blog, exploring new framework, Solving a real life problems</strong>. I believe in continuous learning and always stay updated with the latest technologies.</p>
-            <p>My goal is <strong>Solving a real life problems using the technicals things which help us to brainstroming as well as in coding too</strong> — creating solutions that are not only visually appealing but also accessible and intuitive for all users.</p>
-            <a class="mini-link" href="#contact">More about working together <span aria-hidden="true">↗</span></a>
-          </article>
+        <div class="col-right">
+          <p class="scroll-highlight-para" id="aboutHighlight">
+            Hello, I'm Bhargava Sood — an AI &amp; Data Science student focused on building practical machine learning workflows, data analysis tools, and clean web interfaces that people can actually use.
+          </p>
 
-          <article class="bento bento-aside glass spotlight-card reveal">
-            <div class="availability">
-              <span class="availability-dot" aria-hidden="true"></span>
-              <span>Open to Opportunities</span>
-            </div>
-            <div class="aside-copy">
-              <span class="micro-label">Local time · India</span>
-              <h3>Good work happens<br>with good people.</h3>
-              <p>Open to internships, entry-level roles and meaningful collaborations.</p>
-            </div>
-            <div class="bento-aside-foot">
-              <div>
-                <span class="foot-label">Delhi / India</span>
-                <span class="foot-tz">IST (UTC+05:30)</span>
-              </div>
-              <span class="clock" id="localClock">--:--:--</span>
-            </div>
-          </article>
+          <div class="about-body">
+            <p>
+              I specialize in <strong>Artificial Intelligence and Data Science</strong> with hands-on experience across <strong>Python, SQL, Machine Learning algorithms, Data Visualization, and Web Development</strong>, alongside photography and videography.
+            </p>
+            <p>
+              When I'm not coding, you can find me reading technical blogs, exploring new frameworks, and solving real-life problems using technical skills that bridge brainstorming with implementation.
+            </p>
+          </div>
 
-          <article class="bento bento-wide glass spotlight-card reveal">
-            <div class="bento-title-row">
-              <h3>Tools I work with</h3>
-              <span>Current toolkit</span>
-            </div>
-            <div class="skill-cloud" aria-label="Technology skills">
-              <span class="skill-chip">Python</span>
-              <span class="skill-chip">SQL</span>
-              <span class="skill-chip">C</span>
-              <span class="skill-chip">Java</span>
-              <span class="skill-chip">JavaScript</span>
-              <span class="skill-chip">Pandas</span>
-              <span class="skill-chip">NumPy</span>
-              <span class="skill-chip">Scikit-learn</span>
-              <span class="skill-chip">Matplotlib</span>
-              <span class="skill-chip">Seaborn</span>
-              <span class="skill-chip">Power BI</span>
-              <span class="skill-chip">Tableau Public</span>
-              <span class="skill-chip">Git &amp; GitHub</span>
-              <span class="skill-chip">Jupyter</span>
-              <span class="skill-chip">Google Colab</span>
-            </div>
-          </article>
-
-          <article class="bento bento-small glass spotlight-card reveal">
-            <div class="bento-title-row">
-              <h3>Quick snapshot</h3>
-              <span>01 / 03</span>
-            </div>
-            <div class="stat-grid">
-              <div class="stat">
-                <strong>AI&amp;DS</strong>
-                <span>B.Tech track</span>
-              </div>
-              <div class="stat">
-                <strong class="counter" data-target="8" data-pad="2">08</strong>
-                <span>Featured projects</span>
-              </div>
-              <div class="stat">
-                <strong>ML</strong>
-                <span>Core focus</span>
-              </div>
-              <div class="stat">
-                <strong class="counter" data-target="2028" data-pad="4">2028</strong>
-                <span>Expected graduation</span>
-              </div>
-            </div>
-          </article>
+          <div class="toolkit-block">
+            <h3 class="toolkit-heading">Current Toolkit</h3>
+            <ul class="toolkit-list" aria-label="Technical toolkit">
+              <li>Python</li>
+              <li>SQL</li>
+              <li>C</li>
+              <li>Java</li>
+              <li>JavaScript</li>
+              <li>TypeScript</li>
+              <li>Pandas</li>
+              <li>NumPy</li>
+              <li>Scikit-learn</li>
+              <li>Matplotlib</li>
+              <li>Seaborn</li>
+              <li>Power BI</li>
+              <li>Tableau Public</li>
+              <li>Git &amp; GitHub</li>
+              <li>Jupyter</li>
+              <li>Google Colab</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 02 — Journey -->
-    <section class="section" id="journey">
-      <div class="container">
-        <div class="section-heading reveal">
-          <div>
-            <span class="section-kicker">02 — The journey so far</span>
-            <h2>Learning, building<br><span class="accent">and contributing.</span></h2>
+    <!-- 4. JOURNEY: PINNED EDITORIAL TIMELINE -->
+    <section class="section section-alt" id="journey">
+      <div class="container journey-grid">
+        <div class="journey-left">
+          <div class="journey-pin" id="journeyPin">
+            <span class="section-index">02 — Journey</span>
+            <h2>Learning, building and contributing.</h2>
+            <p class="section-sub">
+              Academic foundation in AI &amp; Data Science combined with leadership, internship research, and open-source mentoring.
+            </p>
           </div>
-          <p>Education and practical experience that continue to shape how I approach technology and problem-solving.</p>
         </div>
 
-        <div class="journey-layout">
-          <article class="journey-card glass spotlight-card reveal">
-            <div class="journey-card-head">
-              <span class="micro-label">Education</span>
-              <h3>Academic foundation</h3>
-            </div>
-            <div class="timeline">
-              <span class="timeline-rail" aria-hidden="true"></span>
-              <div class="timeline-item">
-                <div class="timeline-date">2024 — 2028 · Current</div>
-                <h4>B.Tech in Artificial Intelligence &amp; Data Science</h4>
-                <p class="org">Jagannath Institute of Studies and Management</p>
-                <p>Building core understanding in AI, machine learning, NLP, LLM concepts and data-driven problem solving. Current focus is converting academic learning into usable projects and portfolio-grade implementations.</p>
-                <div class="timeline-tags">
-                  <span>AI &amp; DS</span><span>Machine Learning</span><span>NLP</span><span>RAG</span>
-                </div>
-              </div>
-              <div class="timeline-item">
-                <div class="timeline-date">2023 — 2024</div>
-                <h4>Senior Secondary, Science Stream</h4>
-                <p class="org">GHPS Nanak Piao, CBSE Board</p>
-                <p>Completed senior secondary education with a science background and participated in school-level innovation activities.</p>
-              </div>
-              <div class="timeline-item">
-                <div class="timeline-date">Secondary Education</div>
-                <h4>GHPS Nanak Piao</h4>
-                <p class="org">CBSE Board</p>
-                <p>Built academic discipline and problem-solving habits during secondary education.</p>
-              </div>
-            </div>
-          </article>
+        <div class="journey-right" id="journeyTrack">
+          <div class="journey-rail-wrap" aria-hidden="true">
+            <span class="journey-rail-bg"></span>
+            <span class="journey-rail-fill" id="journeyRail"></span>
+          </div>
 
-          <article class="journey-card glass spotlight-card reveal">
-            <div class="journey-card-head">
-              <span class="micro-label">Experience &amp; community</span>
-              <h3>Learning beyond the classroom</h3>
-            </div>
-            <div class="timeline">
-              <span class="timeline-rail" aria-hidden="true"></span>
-              <div class="timeline-item">
-                <div class="timeline-date">03 August 2024 — Present</div>
-                <h4>Chief Executive Officer</h4>
-                <p class="org">SnapEDcode Campus</p>
-                <div class="org-logo-wrap">
-                  <img class="org-logo" src="assets/SnapEDcode%20campus.svg" alt="SnapEDcode Campus logo" loading="lazy" decoding="async">
-                </div>
-                <p>Leading SnapEDcode Campus as CEO, Content Manager and YouTube Creator since 2024. Building the platform from scratch, managing content and community, and creating practical programming content.</p>
-                <div class="timeline-tags">
-                  <span>Leadership</span><span>Content</span><span>Community</span>
-                </div>
-                <a class="text-link" href="https://www.youtube.com/@SnapEDcodeCampus" target="_blank" rel="noopener">YouTube channel ↗</a>
+          <div class="journey-entries">
+            <article class="journey-entry">
+              <div class="entry-meta">
+                <span class="entry-date">2024 — 2028 · Current</span>
+                <span class="entry-type">Education</span>
               </div>
+              <h3>B.Tech in Artificial Intelligence &amp; Data Science</h3>
+              <p class="entry-org">Jagannath Institute of Studies and Management (JIMS Engineering Management Technical Campus, Greater Noida)</p>
+              <p>Building core understanding in AI, machine learning, NLP, and LLM concepts while translating academic study into portfolio-grade applications and datasets.</p>
+              <ul class="entry-tags">
+                <li>AI &amp; DS</li>
+                <li>Machine Learning</li>
+                <li>NLP</li>
+                <li>RAG</li>
+              </ul>
+            </article>
 
-              <div class="timeline-item">
-                <div class="timeline-date">December 2025 — March 2026</div>
-                <h4>Engagement App Intern</h4>
-                <p class="org">Bharti Airtel Foundation · TheTeacherApp</p>
-                <p>Selected for an academic internship focused on structured project work, research, analysis and recommendations for the education ecosystem.</p>
-                <div class="timeline-tags">
-                  <span>Research</span><span>Analysis</span><span>Education</span>
-                </div>
-                <a class="text-link" href="assets/Bharti%20Airtel%20Foundation.svg" target="_blank" rel="noopener">View offer letter ↗</a>
+            <article class="journey-entry">
+              <div class="entry-meta">
+                <span class="entry-date">03 Aug 2024 — Present</span>
+                <span class="entry-type">Leadership</span>
               </div>
+              <h3>Chief Executive Officer</h3>
+              <p class="entry-org">SnapEDcode Campus</p>
+              <p>Leading SnapEDcode Campus as CEO, Content Manager, and YouTube Creator—building the student learning initiative from scratch, managing content strategy, and publishing practical programming resources.</p>
+              <ul class="entry-tags">
+                <li>Leadership</li>
+                <li>Content Strategy</li>
+                <li>Community</li>
+              </ul>
+              <div class="entry-links">
+                <a class="evidence-link" href="https://www.youtube.com/@SnapEDcodeCampus" target="_blank" rel="noopener">YouTube channel ↗</a>
+                <a class="evidence-link" href="assets/SnapEDcode%20campus.svg" target="_blank" rel="noopener">View SnapEDcode emblem ↗</a>
+              </div>
+            </article>
 
-              <div class="timeline-item">
-                <div class="timeline-date">December 2025 — March 2026</div>
-                <h4>Student Mentor</h4>
-                <p class="org">ECWoC · Elite Coders World of Code</p>
-                <p>Selected as a Mentor for ECWoC 2026 to support learners and contribute to a developer-focused community through guidance and collaborative learning.</p>
-                <div class="timeline-tags">
-                  <span>Mentoring</span><span>Open source</span><span>Guidance</span>
-                </div>
-                <a class="text-link" href="assets/ECWOC%202026.svg" target="_blank" rel="noopener">View identity card ↗</a>
+            <article class="journey-entry">
+              <div class="entry-meta">
+                <span class="entry-date">Dec 2025 — Mar 2026</span>
+                <span class="entry-type">Internship</span>
               </div>
-            </div>
-          </article>
+              <h3>Engagement App Intern</h3>
+              <p class="entry-org">Bharti Airtel Foundation · TheTeacherApp</p>
+              <p>Completed a structured internship focused on research, audience analysis, and recommendations supporting an education-focused digital platform.</p>
+              <ul class="entry-tags">
+                <li>Research</li>
+                <li>Analysis</li>
+                <li>Education</li>
+              </ul>
+              <div class="entry-links">
+                <a class="evidence-link" href="assets/Bharti%20Airtel%20Foundation.svg" target="_blank" rel="noopener">View offer letter ↗</a>
+              </div>
+            </article>
+
+            <article class="journey-entry">
+              <div class="entry-meta">
+                <span class="entry-date">Dec 2025 — Mar 2026</span>
+                <span class="entry-type">Mentoring</span>
+              </div>
+              <h3>Student Mentor</h3>
+              <p class="entry-org">ECWoC · Elite Coders World of Code</p>
+              <p>Selected as a Mentor for ECWoC 2026 to guide learners through coding exercises and contribute to a collaborative developer community.</p>
+              <ul class="entry-tags">
+                <li>Mentoring</li>
+                <li>Open Source</li>
+                <li>Guidance</li>
+              </ul>
+              <div class="entry-links">
+                <a class="evidence-link" href="assets/ECWOC%202026.svg" target="_blank" rel="noopener">View identity card ↗</a>
+              </div>
+            </article>
+
+            <article class="journey-entry">
+              <div class="entry-meta">
+                <span class="entry-date">2023 — 2024 &amp; Secondary</span>
+                <span class="entry-type">Education</span>
+              </div>
+              <h3>Senior Secondary (Science Stream) &amp; Secondary</h3>
+              <p class="entry-org">GHPS Nanak Piao · CBSE Board</p>
+              <p>Completed senior secondary education in the science stream, participated in school-level innovation activities, and established core problem-solving discipline.</p>
+            </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 03 — Technical Toolkit -->
-    <section class="section" id="skills">
-      <div class="container">
-        <div class="section-heading reveal">
-          <div>
-            <span class="section-kicker">03 — Technical toolkit</span>
-            <h2>Skills built through<br><span class="accent">practice.</span></h2>
+    <!-- 5. TECHNICAL SKILLS: STACKED CARDS -->
+    <section class="section skills-section" id="skills">
+      <div class="container skills-layout" id="skillsPinContainer">
+        <div class="skills-header" id="skillsHeader">
+          <span class="section-index">03 — Technical Skills</span>
+          <h2>Capabilities grounded in practice.</h2>
+          <p class="section-sub">Six core areas applied across full-stack platforms, ML notebooks, and data-analysis internships.</p>
+          <div class="skills-data-track" aria-hidden="true">
+            <span class="skills-data-fill" id="skillsDataFill"></span>
           </div>
-          <p>A practical mix of programming, analytics, machine learning foundations and tools for turning ideas into working projects.</p>
         </div>
 
-        <div class="skills-grid">
-          <article class="skill-card glass spotlight-card reveal">
-            <div class="skill-card-top"><span class="skill-index">01 / 06</span><span class="skill-level">90%</span></div>
+        <div class="skills-stack" id="skillsStack">
+          <article class="skill-card">
+            <div class="skill-card-head">
+              <span class="skill-num">01 / 06</span>
+              <span class="skill-evidence">Frequently used</span>
+            </div>
             <h3>Programming Languages</h3>
-            <p>Core logic, scripting, data handling, and frontend basics.</p>
-            <div class="skill-cloud">
-              <span class="skill-chip">Python</span><span class="skill-chip">SQL</span><span class="skill-chip">C</span><span class="skill-chip">Java</span><span class="skill-chip">JavaScript</span><span class="skill-chip">OOP in Java</span>
-            </div>
-            <div class="meter" aria-label="Proficiency 90%"><span class="meter-fill" style="--level:0.90"></span></div>
+            <p>Core logic, scripting, database querying, and modern frontend development.</p>
+            <ul class="skill-chips">
+              <li>Python</li><li>SQL</li><li>C</li><li>Java</li><li>JavaScript</li><li>OOP in Java</li>
+            </ul>
+            <div class="skill-data-line" aria-hidden="true"><span></span></div>
           </article>
 
-          <article class="skill-card glass spotlight-card reveal">
-            <div class="skill-card-top"><span class="skill-index">02 / 06</span><span class="skill-level">85%</span></div>
+          <article class="skill-card">
+            <div class="skill-card-head">
+              <span class="skill-num">02 / 06</span>
+              <span class="skill-evidence">Project experience</span>
+            </div>
             <h3>Python Libraries</h3>
-            <p>Libraries used for analysis, preprocessing, and ML pipelines.</p>
-            <div class="skill-cloud">
-              <span class="skill-chip">Pandas</span><span class="skill-chip">NumPy</span><span class="skill-chip">Scikit-learn</span><span class="skill-chip">Matplotlib</span><span class="skill-chip">Seaborn</span>
-            </div>
-            <div class="meter" aria-label="Proficiency 85%"><span class="meter-fill" style="--level:0.85"></span></div>
+            <p>Libraries applied across preprocessing, exploratory analysis, and supervised ML pipelines.</p>
+            <ul class="skill-chips">
+              <li>Pandas</li><li>NumPy</li><li>Scikit-learn</li><li>Matplotlib</li><li>Seaborn</li>
+            </ul>
+            <div class="skill-data-line" aria-hidden="true"><span></span></div>
           </article>
 
-          <article class="skill-card glass spotlight-card reveal">
-            <div class="skill-card-top"><span class="skill-index">03 / 06</span><span class="skill-level">75%</span></div>
+          <article class="skill-card">
+            <div class="skill-card-head">
+              <span class="skill-num">03 / 06</span>
+              <span class="skill-evidence">Project experience</span>
+            </div>
             <h3>Data Visualization</h3>
-            <p>Charts that explain insights clearly instead of only decorating notebooks.</p>
-            <div class="skill-cloud">
-              <span class="skill-chip">Tableau Public</span><span class="skill-chip">Matplotlib</span><span class="skill-chip">Seaborn</span><span class="skill-chip">Excel Charts</span>
-            </div>
-            <div class="meter" aria-label="Proficiency 75%"><span class="meter-fill" style="--level:0.75"></span></div>
+            <p>Charts and visual dashboards designed to explain trends rather than decorate notebooks.</p>
+            <ul class="skill-chips">
+              <li>Tableau Public</li><li>Matplotlib</li><li>Seaborn</li><li>Plotly</li><li>Excel Charts</li>
+            </ul>
+            <div class="skill-data-line" aria-hidden="true"><span></span></div>
           </article>
 
-          <article class="skill-card glass spotlight-card reveal">
-            <div class="skill-card-top"><span class="skill-index">04 / 06</span><span class="skill-level">70%</span></div>
+          <article class="skill-card">
+            <div class="skill-card-head">
+              <span class="skill-num">04 / 06</span>
+              <span class="skill-evidence">Project experience</span>
+            </div>
             <h3>Machine Learning</h3>
-            <p>End-to-end ML flow from raw data to prediction output.</p>
-            <div class="skill-cloud">
-              <span class="skill-chip">Classification</span><span class="skill-chip">Regression</span><span class="skill-chip">Feature Engineering</span><span class="skill-chip">EDA</span><span class="skill-chip">Model Evaluation</span>
-            </div>
-            <div class="meter" aria-label="Proficiency 70%"><span class="meter-fill" style="--level:0.70"></span></div>
+            <p>End-to-end modeling workflows from raw dataset cleaning to evaluation metrics.</p>
+            <ul class="skill-chips">
+              <li>Classification</li><li>Regression</li><li>Feature Engineering</li><li>EDA</li><li>Model Evaluation</li>
+            </ul>
+            <div class="skill-data-line" aria-hidden="true"><span></span></div>
           </article>
 
-          <article class="skill-card glass spotlight-card reveal">
-            <div class="skill-card-top"><span class="skill-index">05 / 06</span><span class="skill-level">65%</span></div>
+          <article class="skill-card">
+            <div class="skill-card-head">
+              <span class="skill-num">05 / 06</span>
+              <span class="skill-evidence">Academic foundation</span>
+            </div>
             <h3>Mathematics &amp; Statistics</h3>
-            <p>Math foundation required for machine learning and model interpretation.</p>
-            <div class="skill-cloud">
-              <span class="skill-chip">Statistics</span><span class="skill-chip">Probability</span><span class="skill-chip">Hypothesis Testing</span><span class="skill-chip">Linear Algebra</span><span class="skill-chip">Distributions</span>
-            </div>
-            <div class="meter" aria-label="Proficiency 65%"><span class="meter-fill" style="--level:0.65"></span></div>
+            <p>Quantitative foundation supporting probability modeling, testing, and interpretation.</p>
+            <ul class="skill-chips">
+              <li>Statistics</li><li>Probability</li><li>Hypothesis Testing</li><li>Linear Algebra</li><li>Distributions</li>
+            </ul>
+            <div class="skill-data-line" aria-hidden="true"><span></span></div>
           </article>
 
-          <article class="skill-card glass spotlight-card reveal">
-            <div class="skill-card-top"><span class="skill-index">06 / 06</span><span class="skill-level">80%</span></div>
+          <article class="skill-card">
+            <div class="skill-card-head">
+              <span class="skill-num">06 / 06</span>
+              <span class="skill-evidence">Frequently used</span>
+            </div>
             <h3>Tools &amp; Environment</h3>
-            <p>Tools used for coding, notebooks, version control, and deployment prep.</p>
-            <div class="skill-cloud">
-              <span class="skill-chip">Git</span><span class="skill-chip">GitHub</span><span class="skill-chip">VS Code</span><span class="skill-chip">Jupyter</span><span class="skill-chip">Google Colab</span><span class="skill-chip">Excel</span>
-            </div>
-            <div class="meter" aria-label="Proficiency 80%"><span class="meter-fill" style="--level:0.80"></span></div>
+            <p>Version control, notebook environments, editors, and deployment workflows.</p>
+            <ul class="skill-chips">
+              <li>Git</li><li>GitHub</li><li>VS Code</li><li>Jupyter</li><li>Google Colab</li><li>Excel</li>
+            </ul>
+            <div class="skill-data-line" aria-hidden="true"><span></span></div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 04 — Highlights & Credentials -->
-    <section class="section" id="experience">
-      <div class="container">
-        <div class="section-heading reveal">
-          <div>
-            <span class="section-kicker">04 — Highlights</span>
-            <h2>Beyond <span class="accent">the code.</span></h2>
+    <!-- 6. FEATURED WORK: PINNED HORIZONTAL GALLERY (DARK EDITORIAL BAND) -->
+    <section class="featured-band" id="featured-work">
+      <div class="featured-pin-wrap" id="featuredPin">
+        <div class="container featured-header">
+          <div class="featured-title-group">
+            <span class="section-index index-light">04 — Featured Work</span>
+            <h2>Four flagship builds.</h2>
           </div>
-          <p>Selected certifications, learning milestones and recognition from my ongoing journey.</p>
+          <div class="featured-progress-wrap">
+            <div class="featured-counter">
+              <span id="featuredIndex">01</span>
+              <span class="counter-sep">/</span>
+              <span>04</span>
+            </div>
+            <div class="featured-data-track" aria-hidden="true">
+              <span class="featured-data-fill" id="featuredProgressFill"></span>
+            </div>
+          </div>
         </div>
 
-        <div class="credentials-grid">
-          <article class="credential glass spotlight-card reveal">
-            <div class="credential-media">
-              <img src="assets/Value%20added%20course%20in%20Core%20python.svg" alt="Value Added Course in Core Python certificate" loading="lazy" decoding="async">
+        <div class="featured-viewport">
+          <div class="featured-track" id="featuredTrack">
+            <!-- Flagship 01: fin-path-ai. -->
+            <article class="flagship-card"
+              data-project-title="fin-path-ai."
+              data-project-category="FinTech AI · Full-Stack"
+              data-project-problem="Borrowers often struggle to verify true effective interest rates (APR) and spot non-compliant clauses hidden inside loan Key Facts Statements."
+              data-project-built="Built a full-stack Next.js 14 and FastAPI platform grounded in RBI Circular DOR.MCS.REC.21/01.01.001/2024-25 with reducing-balance EMI &amp; numerical-IRR APR calculators, KFS compliance auditing, grounded AI advisory, and SQLite loan comparisons."
+              data-project-tech="Next.js 14, TypeScript, FastAPI, SQLite, OpenAI"
+              data-project-role="Creator &amp; Full-Stack Developer"
+              data-project-status="Live on Vercel"
+              data-project-repo="https://github.com/Bhargavasood07/fin-path-ai."
+              data-project-demo="https://fin-path-ai.vercel.app">
+              <div class="flagship-visual visual-fintech">
+                <div class="visual-parallax-inner">
+                  <div class="ui-mockup">
+                    <div class="ui-topbar"><span>fin-path-ai.vercel.app</span><span class="ui-status live">Live Demo</span></div>
+                    <div class="ui-title">FINPATH.AI</div>
+                    <div class="ui-sub">RBI KFS Compliance · True APR IRR Engine</div>
+                    <div class="ui-grid">
+                      <div><small>Standard</small><strong>RBI 2024-25</strong></div>
+                      <div><small>Backend</small><strong>FastAPI + SQLite</strong></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="flagship-body">
+                <div class="flagship-meta">
+                  <span class="flagship-cat">01 · FinTech AI &amp; Full-Stack</span>
+                  <span class="flagship-status">Live on Vercel</span>
+                </div>
+                <h3>fin-path-ai.</h3>
+                <dl class="case-facts">
+                  <div><dt>Problem</dt><dd>Loan borrowers lack transparent True APR math and automated RBI Key Facts Statement (KFS) compliance audits.</dd></div>
+                  <div><dt>Built</dt><dd>Full-stack Next.js 14 + FastAPI + SQLite suite with numerical-IRR APR calculation, KFS audit checks, and grounded AI advisory.</dd></div>
+                  <div><dt>Role</dt><dd>Creator &amp; Full-Stack Developer</dd></div>
+                </dl>
+                <ul class="flagship-tags">
+                  <li>Next.js 14</li><li>TypeScript</li><li>FastAPI</li><li>SQLite</li><li>OpenAI</li>
+                </ul>
+                <div class="flagship-actions">
+                  <button class="btn btn-light btn-sm open-case-modal" type="button">Case Study</button>
+                  <a class="btn btn-cobalt btn-sm" href="https://fin-path-ai.vercel.app" target="_blank" rel="noopener">Live Demo ↗</a>
+                  <a class="flagship-link" href="https://github.com/Bhargavasood07/fin-path-ai." target="_blank" rel="noopener">Source Code ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Flagship 02: price_pulse. -->
+            <article class="flagship-card"
+              data-project-title="price_pulse."
+              data-project-category="Causal ML &amp; Dynamic Pricing"
+              data-project-problem="Standard pricing models often conflate observational correlation with true price elasticity, leading to unstable price recommendations."
+              data-project-built="Engineered an e-commerce dynamic pricing and causal demand engine combining Monotonic LightGBM/XGBoost, Conformalized Quantile Regression (CQR), 5-fold Cross-Fitted Double Machine Learning (DML), and Thompson Sampling bandits behind a FastAPI + WebSocket React dashboard."
+              data-project-tech="Python, LightGBM, Double ML, FastAPI, WebSockets, Docker"
+              data-project-role="ML Systems &amp; Backend Developer"
+              data-project-status="Active Repository"
+              data-project-repo="https://github.com/Bhargavasood07/price_pulse."
+              data-project-demo="">
+              <div class="flagship-visual visual-ml">
+                <div class="visual-parallax-inner">
+                  <div class="ui-mockup">
+                    <div class="ui-topbar"><span>price_pulse · fastapi + ws</span><span class="ui-status">Docker Ready</span></div>
+                    <div class="ui-title">PRICEPULSE</div>
+                    <div class="ui-sub">Monotonic LightGBM · CQR · Double ML</div>
+                    <div class="ui-grid">
+                      <div><small>Uncertainty</small><strong>Conformal 10/90</strong></div>
+                      <div><small>Causal</small><strong>5-Fold DML</strong></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="flagship-body">
+                <div class="flagship-meta">
+                  <span class="flagship-cat">02 · Causal ML &amp; Dynamic Pricing</span>
+                  <span class="flagship-status">Source on GitHub</span>
+                </div>
+                <h3>price_pulse.</h3>
+                <dl class="case-facts">
+                  <div><dt>Problem</dt><dd>Naive pricing predictors fail monotonic price-demand constraints and lack causal elasticity estimation.</dd></div>
+                  <div><dt>Built</dt><dd>Monotonic LightGBM + CQR + 5-fold Cross-Fitted Double ML engine with Thompson Sampling bandits, FastAPI WebSockets, and Docker.</dd></div>
+                  <div><dt>Role</dt><dd>ML &amp; Full-Stack Developer</dd></div>
+                </dl>
+                <ul class="flagship-tags">
+                  <li>Python</li><li>LightGBM</li><li>Double ML</li><li>FastAPI</li><li>Docker</li>
+                </ul>
+                <div class="flagship-actions">
+                  <button class="btn btn-light btn-sm open-case-modal" type="button">Case Study</button>
+                  <a class="flagship-link" href="https://github.com/Bhargavasood07/price_pulse." target="_blank" rel="noopener">Source Code ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Flagship 03: satya-gpt-3.0 -->
+            <article class="flagship-card"
+              data-project-title="satya-gpt-3.0"
+              data-project-category="AI Security Operations Center"
+              data-project-problem="Everyday users and families face scam URLs, fraudulent SMS messages, and deceptive QR codes without plain-language threat verification."
+              data-project-built="Built an AI Security Operations Center (SOC) PWA using React 19, Vite, Tailwind CSS, and Framer Motion that cross-validates suspicious payloads across 92 VirusTotal v3 engines with KAVACH offline edge AI and Hindi localization."
+              data-project-tech="React 19, Vite, Tailwind CSS, Framer Motion, PWA"
+              data-project-role="Creator &amp; Frontend Architect"
+              data-project-status="Live on Vercel"
+              data-project-repo="https://github.com/Bhargavasood07/satya-gpt-3.0"
+              data-project-demo="https://satya-gpt-30.vercel.app">
+              <div class="flagship-visual visual-soc">
+                <div class="visual-parallax-inner">
+                  <div class="ui-mockup">
+                    <div class="ui-topbar"><span>satya-gpt-30.vercel.app</span><span class="ui-status live">Live Demo</span></div>
+                    <div class="ui-title">SATYA-GPT 3.0</div>
+                    <div class="ui-sub">AI Cyber Defense · URL, SMS &amp; QR Scan</div>
+                    <div class="ui-grid">
+                      <div><small>Detection</small><strong>92 Engines</strong></div>
+                      <div><small>Accessibility</small><strong>EN / Hindi PWA</strong></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="flagship-body">
+                <div class="flagship-meta">
+                  <span class="flagship-cat">03 · AI Safety &amp; Cyber SOC</span>
+                  <span class="flagship-status">Live on Vercel</span>
+                </div>
+                <h3>satya-gpt-3.0</h3>
+                <dl class="case-facts">
+                  <div><dt>Problem</dt><dd>Digital scam links and suspicious SMS/QR payloads are hard for non-technical users to inspect quickly.</dd></div>
+                  <div><dt>Built</dt><dd>React 19 PWA threat intelligence hub cross-validating links across 92 detection engines with KAVACH offline AI and Hindi support.</dd></div>
+                  <div><dt>Role</dt><dd>Creator &amp; Frontend Architect</dd></div>
+                </dl>
+                <ul class="flagship-tags">
+                  <li>React 19</li><li>Tailwind CSS</li><li>Framer Motion</li><li>PWA</li>
+                </ul>
+                <div class="flagship-actions">
+                  <button class="btn btn-light btn-sm open-case-modal" type="button">Case Study</button>
+                  <a class="btn btn-cobalt btn-sm" href="https://satya-gpt-30.vercel.app" target="_blank" rel="noopener">Live Demo ↗</a>
+                  <a class="flagship-link" href="https://github.com/Bhargavasood07/satya-gpt-3.0" target="_blank" rel="noopener">Source Code ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Flagship 04: Catalyst-website-3.0 -->
+            <article class="flagship-card"
+              data-project-title="Catalyst-website-3.0"
+              data-project-category="Production Web Platform"
+              data-project-problem="Student engineering societies need to publish events and member updates frequently without risking broken builds or layout regressions."
+              data-project-built="Built the official Catalyst Gen AI society platform with Next.js 15 App Router, React 19, TypeScript, Tailwind CSS, Framer Motion, and Lenis backed by a Zod-validated Markdown/YAML content pipeline."
+              data-project-tech="Next.js 15, React 19, TypeScript, Tailwind CSS, Zod, Lenis"
+              data-project-role="Web Developer"
+              data-project-status="Active Repository"
+              data-project-repo="https://github.com/Bhargavasood07/Catalyst-website-3.0"
+              data-project-demo="">
+              <div class="flagship-visual visual-catalyst">
+                <div class="visual-parallax-inner">
+                  <div class="ui-mockup">
+                    <div class="ui-topbar"><span>catalyst-gen-ai · next 15</span><span class="ui-status">TypeScript</span></div>
+                    <div class="ui-title">CATALYST.AI</div>
+                    <div class="ui-sub">Content-Driven Society Engineering Platform</div>
+                    <div class="ui-grid">
+                      <div><small>Validation</small><strong>Zod Schema</strong></div>
+                      <div><small>Stack</small><strong>Next.js 15 + TS</strong></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="flagship-body">
+                <div class="flagship-meta">
+                  <span class="flagship-cat">04 · Frontend Architecture</span>
+                  <span class="flagship-status">Source on GitHub</span>
+                </div>
+                <h3>Catalyst-website-3.0</h3>
+                <dl class="case-facts">
+                  <div><dt>Problem</dt><dd>Society members needed a safe, code-free publishing workflow with strict content validation.</dd></div>
+                  <div><dt>Built</dt><dd>Next.js 15 + TypeScript platform with Zod-validated Markdown content scripts, Framer Motion, and Lenis scrolling.</dd></div>
+                  <div><dt>Role</dt><dd>Web Developer</dd></div>
+                </dl>
+                <ul class="flagship-tags">
+                  <li>Next.js 15</li><li>TypeScript</li><li>Zod</li><li>Lenis</li>
+                </ul>
+                <div class="flagship-actions">
+                  <button class="btn btn-light btn-sm open-case-modal" type="button">Case Study</button>
+                  <a class="flagship-link" href="https://github.com/Bhargavasood07/Catalyst-website-3.0" target="_blank" rel="noopener">Source Code ↗</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. MORE EXPERIMENTS (2-COLUMN GRID) -->
+    <section class="section" id="experiments">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index">05 — More Experiments</span>
+          <h2>Data science internships &amp; backend pipelines.</h2>
+        </div>
+
+        <div class="experiments-grid">
+          <article class="exp-card exp-reveal">
+            <div class="exp-top">
+              <span class="exp-num">05</span>
+              <span class="exp-cat">Backend &amp; Data Pipeline</span>
             </div>
-            <div class="credential-body">
+            <h3>SATYA-GPT-BACKEND</h3>
+            <p>Node.js, Express 5, and MongoDB threat-polling service paired with Python CSV-to-JSON ingestion scripts for SATYA-GPT verification data.</p>
+            <ul class="exp-tags">
+              <li>Node.js</li><li>Express 5</li><li>MongoDB</li><li>Python</li>
+            </ul>
+            <a class="evidence-link" href="https://github.com/Bhargavasood07/SATYA-GPT-BACKEND" target="_blank" rel="noopener">View Repository ↗</a>
+          </article>
+
+          <article class="exp-card exp-reveal">
+            <div class="exp-top">
+              <span class="exp-num">06</span>
+              <span class="exp-cat">Applied Machine Learning</span>
+            </div>
+            <h3>PROJECT-MACHINE-LEARNING-</h3>
+            <p>Applied ML notebooks featuring a Crop Recommendation System, content-based Movie Recommender script, and Olist E-Commerce data workflows.</p>
+            <div class="exp-thumb">
+              <img src="assets/ml.jpg" alt="Neural network and circuit motif for ML pipelines" width="174" height="148" loading="lazy" decoding="async">
+            </div>
+            <ul class="exp-tags">
+              <li>Python</li><li>Scikit-learn</li><li>Pandas</li><li>Jupyter</li>
+            </ul>
+            <a class="evidence-link" href="https://github.com/Bhargavasood07/PROJECT-MACHINE-LEARNING-" target="_blank" rel="noopener">View Repository ↗</a>
+          </article>
+
+          <article class="exp-card exp-reveal">
+            <div class="exp-top">
+              <span class="exp-num">07</span>
+              <span class="exp-cat">Data Analytics Internship</span>
+            </div>
+            <h3>Internship-Projects-Yuva-intern-DA-</h3>
+            <p>Four-week Agribusiness price intelligence workflow across 5,557 market records using Pandas cleaning, Plotly charts, and Random Forest regression.</p>
+            <div class="exp-thumb">
+              <img src="assets/matplot.png" alt="Matplotlib polar chart emblem for data analytics" width="182" height="148" loading="lazy" decoding="async">
+            </div>
+            <ul class="exp-tags">
+              <li>Python</li><li>Pandas</li><li>Plotly</li><li>Random Forest</li>
+            </ul>
+            <a class="evidence-link" href="https://github.com/Bhargavasood07/Internship-Projects-Yuva-intern-DA-" target="_blank" rel="noopener">View Repository ↗</a>
+          </article>
+
+          <article class="exp-card exp-reveal">
+            <div class="exp-top">
+              <span class="exp-num">08</span>
+              <span class="exp-cat">Data Science Internship</span>
+            </div>
+            <h3>Internship-Projects-Cognifyz-pvt-solution-DS-</h3>
+            <p>Three-level Data Science internship portfolio exploring restaurant datasets through EDA, cuisine/location trends, feature engineering, and modeling.</p>
+            <ul class="exp-tags">
+              <li>Python</li><li>EDA</li><li>Feature Engineering</li><li>Jupyter</li>
+            </ul>
+            <a class="evidence-link" href="https://github.com/Bhargavasood07/Internship-Projects-Cognifyz-pvt-solution-DS-" target="_blank" rel="noopener">View Repository ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. HIGHLIGHTS (RESTRAINED EDITORIAL LIST) -->
+    <section class="section section-alt" id="experience">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index">06 — Highlights &amp; Certificates</span>
+          <h2>Verified credentials.</h2>
+        </div>
+
+        <ul class="highlights-list">
+          <li class="highlight-row highlight-reveal">
+            <div class="hl-title">
               <strong>Value Added Course in Core Python</strong>
-              <span>JIMS Greater Noida · Core programming</span>
-              <a href="assets/Value%20added%20course%20in%20Core%20python.svg" target="_blank" rel="noopener">View certificate ↗</a>
+              <span>Core Programming</span>
             </div>
-          </article>
+            <span class="hl-org">JIMS Greater Noida</span>
+            <span class="hl-date">Course Certificate</span>
+            <a class="evidence-link" href="assets/Value%20added%20course%20in%20Core%20python.svg" target="_blank" rel="noopener">View Certificate ↗</a>
+          </li>
 
-          <article class="credential glass spotlight-card reveal">
-            <div class="credential-media">
-              <img src="assets/Vande%20Mataram%20150%20years%20of%20quiz.svg" alt="Vande Mataram 150 Years Quiz certificate" loading="lazy" decoding="async">
-            </div>
-            <div class="credential-body">
+          <li class="highlight-row highlight-reveal">
+            <div class="hl-title">
               <strong>Vande Mataram, 150 Years Quiz</strong>
-              <span>Ministry of Culture and MyGov · May 2026</span>
-              <a href="assets/Vande%20Mataram%20150%20years%20of%20quiz.svg" target="_blank" rel="noopener">View certificate ↗</a>
+              <span>National Quiz Participation</span>
             </div>
-          </article>
+            <span class="hl-org">Ministry of Culture &amp; MyGov</span>
+            <span class="hl-date">May 2026</span>
+            <a class="evidence-link" href="assets/Vande%20Mataram%20150%20years%20of%20quiz.svg" target="_blank" rel="noopener">View Certificate ↗</a>
+          </li>
 
-          <article class="credential glass spotlight-card reveal">
-            <div class="credential-media">
-              <img src="assets/Top%20prompt%20creator%20(GSA'26).svg" alt="Top Prompt Creator recognition" loading="lazy" decoding="async">
-            </div>
-            <div class="credential-body">
+          <li class="highlight-row highlight-reveal">
+            <div class="hl-title">
               <strong>Top Prompt Creator, Game Night Edition</strong>
-              <span>Google Student Ambassador Program · May 2026</span>
-              <a href="assets/Top%20prompt%20creator%20(GSA'26).svg" target="_blank" rel="noopener">View recognition ↗</a>
+              <span>Prompt Engineering Recognition</span>
             </div>
-          </article>
-        </div>
+            <span class="hl-org">Google Student Ambassador Program</span>
+            <span class="hl-date">May 2026</span>
+            <a class="evidence-link" href="assets/Top%20prompt%20creator%20(GSA'26).svg" target="_blank" rel="noopener">View Recognition ↗</a>
+          </li>
+        </ul>
       </div>
     </section>
 
-    <!-- 05 — Showcase Projects -->
-    <section class="section" id="projects">
+    <!-- 9. RESUME & OPPORTUNITY CTA -->
+    <section class="section cta-section" id="resume">
       <div class="container">
-        <div class="section-heading reveal">
-          <div>
-            <span class="section-kicker">05 — Selected work</span>
-            <h2>Projects with a<br><span class="accent">purpose.</span></h2>
-          </div>
-          <p>Web, AI, machine learning and data analytics projects. Open any project for a quick overview, or jump directly to its source.</p>
-        </div>
-
-        <div class="projects-toolbar reveal">
-          <div class="projects-head-note">Selected GitHub work · 08 repositories</div>
-          <div class="project-filters" role="group" aria-label="Filter projects by category">
-            <button class="filter-pill active" type="button" data-filter="all">All (08)</button>
-            <button class="filter-pill" type="button" data-filter="ai">AI &amp; ML</button>
-            <button class="filter-pill" type="button" data-filter="web">Full-Stack &amp; Web</button>
-            <button class="filter-pill" type="button" data-filter="data">Data Science</button>
-          </div>
-        </div>
-
-        <div class="projects-grid">
-          <!-- 01: fin-path-ai. -->
-          <article class="project-card glass spotlight-card reveal"
-            data-category="ai web"
-            data-project-title="fin-path-ai."
-            data-project-type="FinTech AI · Full-Stack"
-            data-project-description="Official regulatory-grounded financial intelligence platform compliant with RBI Circular DOR.MCS.REC.21/01.01.001/2024-25. Built with Next.js 14, FastAPI, and SQLite featuring reducing-balance EMI & numerical-IRR True APR calculators, Key Facts Statement (KFS) audits, source-grounded AI advisory, and side-by-side loan comparisons."
-            data-project-tags="Next.js 14,TypeScript,FastAPI,SQLite,OpenAI,FinTech"
-            data-project-repo="https://github.com/Bhargavasood07/fin-path-ai."
-            data-project-demo="https://fin-path-ai.vercel.app">
-            <div class="project-visual art-fintech">
-              <div class="visual-grid" aria-hidden="true"></div>
-              <div class="project-visual-art zoom-target">
-                <div class="art-top"><i></i><i></i><i></i><span>fin-path-ai.vercel.app</span></div>
-                <div class="art-word">FINPATH<span class="accent">.AI</span></div>
-                <div class="art-sub">RBI KFS Audit · True APR Engine</div>
-                <div class="art-bars"><span></span><span></span><span></span></div>
-              </div>
-              <span class="project-badge live-badge"><i class="live-dot" aria-hidden="true"></i> FinTech AI · Live</span>
+        <div class="cta-banner">
+          <div class="cta-copy">
+            <span class="section-index">07 — Resume &amp; Opportunities</span>
+            <h2>Looking for someone who learns fast and builds with purpose?</h2>
+            <p>I'm currently open to internships, entry-level opportunities and collaborations in AI, data science, analytics and web development.</p>
+            <div class="cta-buttons">
+              <a class="btn btn-primary" href="ref/Bhargava_Sood_Resume%20(1).pdf" target="_blank" rel="noopener">
+                View Resume <span aria-hidden="true">↗</span>
+              </a>
+              <a class="btn btn-outline" href="mailto:bhargavasood5@gmail.com">
+                Email Bhargava <span aria-hidden="true">↗</span>
+              </a>
             </div>
-            <div class="project-info">
-              <div class="project-topline"><span>01 · FinTech &amp; AI</span><span class="project-index">01 / 08</span></div>
-              <h3>fin-path-ai.</h3>
-              <p>RBI-grounded financial intelligence suite with True APR calculation, Key Facts Statement (KFS) audit engine, and AI advisory.</p>
-              <div class="project-tags"><span>Next.js 14</span><span>TypeScript</span><span>FastAPI</span><span>SQLite</span></div>
-              <div class="project-actions">
-                <button type="button" class="open-project">Explore project ↗</button>
-                <div class="action-links">
-                  <a href="https://github.com/Bhargavasood07/fin-path-ai." target="_blank" rel="noopener">GitHub repo ↗</a>
-                  <a class="demo-link" href="https://fin-path-ai.vercel.app" target="_blank" rel="noopener">Live demo ↗</a>
-                </div>
-              </div>
+            <div class="cta-links">
+              <a href="ref/Bhargava_Sood_Resume%20(1).pdf" download>Download PDF ↓</a>
+              <a href="https://github.com/Bhargavasood07" target="_blank" rel="noopener">GitHub ↗</a>
+              <a href="https://www.linkedin.com/in/bhargava-sood-5134b2306" target="_blank" rel="noopener">LinkedIn ↗</a>
+              <a href="https://www.youtube.com/@BhargavaSood-e2j" target="_blank" rel="noopener">YouTube ↗</a>
+              <a href="#contact">Contact Section ↓</a>
             </div>
-          </article>
-
-          <!-- 02: price_pulse. -->
-          <article class="project-card glass spotlight-card reveal"
-            data-category="ai data"
-            data-project-title="price_pulse."
-            data-project-type="Causal ML · Dynamic Pricing"
-            data-project-description="Industry-style e-commerce dynamic pricing and causal demand elasticity engine combining Monotonic LightGBM/XGBoost, Conformalized Quantile Regression (CQR), 5-fold Cross-Fitted Double Machine Learning (DML), and Thompson Sampling bandits with a FastAPI + WebSocket React dashboard and Docker orchestration."
-            data-project-tags="Python,LightGBM,Double ML,FastAPI,WebSockets,Docker"
-            data-project-repo="https://github.com/Bhargavasood07/price_pulse."
-            data-project-demo="">
-            <div class="project-visual art-ml">
-              <div class="visual-grid" aria-hidden="true"></div>
-              <div class="project-visual-art zoom-target">
-                <div class="art-top"><i></i><i></i><i></i><span>fastapi · websocket</span></div>
-                <div class="art-word">PRICE<span class="accent">PULSE</span></div>
-                <div class="art-sub">Causal DML · Monotonic LightGBM</div>
-                <div class="art-bars"><span></span><span></span><span></span></div>
-              </div>
-              <span class="project-badge">Causal ML Engine</span>
-            </div>
-            <div class="project-info">
-              <div class="project-topline"><span>02 · Machine Learning</span><span class="project-index">02 / 08</span></div>
-              <h3>price_pulse.</h3>
-              <p>Real-time e-commerce dynamic pricing and causal demand elasticity engine powered by Monotonic LightGBM, CQR, and Double ML.</p>
-              <div class="project-tags"><span>Python</span><span>LightGBM</span><span>FastAPI</span><span>Docker</span></div>
-              <div class="project-actions">
-                <button type="button" class="open-project">Explore project ↗</button>
-                <a href="https://github.com/Bhargavasood07/price_pulse." target="_blank" rel="noopener">View repository ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 03: satya-gpt-3.0 -->
-          <article class="project-card glass spotlight-card reveal"
-            data-category="ai web"
-            data-project-title="satya-gpt-3.0"
-            data-project-type="AI Security Operations Center"
-            data-project-description="Production-ready AI-powered Security Operations Center (SOC) and cyber fraud defense platform purpose-built for India's digital safety landscape. Cross-validates suspicious links, SMS payloads, and QR codes across 92 VirusTotal v3 engines with KAVACH offline edge AI and Hindi accessibility."
-            data-project-tags="React 19,Vite,Tailwind CSS,Framer Motion,PWA,AI Security"
-            data-project-repo="https://github.com/Bhargavasood07/satya-gpt-3.0"
-            data-project-demo="https://satya-gpt-30.vercel.app">
-            <div class="project-visual art-satya">
-              <div class="visual-grid" aria-hidden="true"></div>
-              <div class="project-visual-art zoom-target">
-                <div class="art-top"><i></i><i></i><i></i><span>satya-gpt-30.vercel.app</span></div>
-                <div class="art-word">SATYA<span class="accent">·</span>GPT 3.0</div>
-                <div class="art-sub">AI SOC · 92-Engine Threat Hub</div>
-                <div class="art-bars"><span></span><span></span><span></span></div>
-              </div>
-              <span class="project-badge live-badge"><i class="live-dot" aria-hidden="true"></i> AI Threat SOC · Live</span>
-            </div>
-            <div class="project-info">
-              <div class="project-topline"><span>03 · AI Safety &amp; SOC</span><span class="project-index">03 / 08</span></div>
-              <h3>satya-gpt-3.0</h3>
-              <p>AI Security Operations Center validating suspicious links, SMS, and QR codes across 92 detection engines with PWA and Hindi support.</p>
-              <div class="project-tags"><span>React 19</span><span>Tailwind CSS</span><span>Framer Motion</span><span>PWA</span></div>
-              <div class="project-actions">
-                <button type="button" class="open-project">Explore project ↗</button>
-                <div class="action-links">
-                  <a href="https://github.com/Bhargavasood07/satya-gpt-3.0" target="_blank" rel="noopener">GitHub repo ↗</a>
-                  <a class="demo-link" href="https://satya-gpt-30.vercel.app" target="_blank" rel="noopener">Live demo ↗</a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- 04: Catalyst-website-3.0 -->
-          <article class="project-card glass spotlight-card reveal"
-            data-category="web"
-            data-project-title="Catalyst-website-3.0"
-            data-project-type="Production Web Platform"
-            data-project-description="Official web platform of Catalyst Gen AI, the college's AI engineering society. Built with Next.js 15 App Router, React 19, TypeScript, Tailwind CSS, Framer Motion, and Lenis, featuring Zod-validated Markdown/YAML content automation so non-developers can publish events safely."
-            data-project-tags="Next.js 15,React 19,TypeScript,Tailwind CSS,Framer Motion,Lenis"
-            data-project-repo="https://github.com/Bhargavasood07/Catalyst-website-3.0"
-            data-project-demo="">
-            <div class="project-visual art-catalyst">
-              <div class="visual-grid" aria-hidden="true"></div>
-              <div class="project-visual-art zoom-target">
-                <div class="art-top"><i></i><i></i><i></i><span>next.js 15 · app router</span></div>
-                <div class="art-word">CATALYST<span class="accent">.AI</span></div>
-                <div class="art-sub">Gen AI Society · Content Engine</div>
-                <div class="art-bars"><span></span><span></span><span></span></div>
-              </div>
-              <span class="project-badge">Next.js 15 · TS</span>
-            </div>
-            <div class="project-info">
-              <div class="project-topline"><span>04 · Frontend Architecture</span><span class="project-index">04 / 08</span></div>
-              <h3>Catalyst-website-3.0</h3>
-              <p>Official Catalyst Gen AI society platform engineered with Next.js 15, TypeScript, Zod-validated content pipelines, and Lenis motion.</p>
-              <div class="project-tags"><span>Next.js 15</span><span>TypeScript</span><span>Framer Motion</span><span>Lenis</span></div>
-              <div class="project-actions">
-                <button type="button" class="open-project">Explore project ↗</button>
-                <a href="https://github.com/Bhargavasood07/Catalyst-website-3.0" target="_blank" rel="noopener">View repository ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 05: SATYA-GPT-BACKEND -->
-          <article class="project-card glass spotlight-card reveal"
-            data-category="web"
-            data-project-title="SATYA-GPT-BACKEND"
-            data-project-type="Backend API &amp; Ingestion"
-            data-project-description="Backend API and news-ingestion service powering SATYA-GPT verification pipelines. Combines Node.js, Express 5, MongoDB, Axios/XML2JS feed polling, and Python CSV-to-JSON dataset processing for structured truth-checking workflows."
-            data-project-tags="Node.js,Express 5,MongoDB,Python,REST API"
-            data-project-repo="https://github.com/Bhargavasood07/SATYA-GPT-BACKEND"
-            data-project-demo="">
-            <div class="project-visual art-code">
-              <div class="visual-grid" aria-hidden="true"></div>
-              <div class="project-visual-art zoom-target">
-                <div class="art-top"><i></i><i></i><i></i><span>express 5 · mongodb</span></div>
-                <div class="art-word">API<span class="accent">/</span>CORE</div>
-                <div class="art-sub">Threat Polling · Data Pipeline</div>
-                <div class="art-bars"><span></span><span></span><span></span></div>
-              </div>
-              <span class="project-badge">Backend API</span>
-            </div>
-            <div class="project-info">
-              <div class="project-topline"><span>05 · Backend Systems</span><span class="project-index">05 / 08</span></div>
-              <h3>SATYA-GPT-BACKEND</h3>
-              <p>Node.js, Express 5, and MongoDB backend paired with Python CSV-to-JSON ingestion and feed polling for SATYA-GPT.</p>
-              <div class="project-tags"><span>Node.js</span><span>Express 5</span><span>MongoDB</span><span>Python</span></div>
-              <div class="project-actions">
-                <button type="button" class="open-project">Explore project ↗</button>
-                <a href="https://github.com/Bhargavasood07/SATYA-GPT-BACKEND" target="_blank" rel="noopener">View repository ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 06: PROJECT-MACHINE-LEARNING- -->
-          <article class="project-card glass spotlight-card reveal"
-            data-category="ai data"
-            data-project-title="PROJECT-MACHINE-LEARNING-"
-            data-project-type="Applied Machine Learning"
-            data-project-description="Applied machine learning suite featuring a Crop Recommendation System, Content-Based Movie Recommender (Movie-recommender-system.py), and Olist E-Commerce analytics notebooks covering preprocessing, feature engineering, model evaluation, and visualization."
-            data-project-tags="Python,Scikit-learn,Pandas,Jupyter,Recommender"
-            data-project-repo="https://github.com/Bhargavasood07/PROJECT-MACHINE-LEARNING-"
-            data-project-demo="">
-            <div class="project-visual art-ml">
-              <div class="visual-grid" aria-hidden="true"></div>
-              <div class="visual-frame zoom-target">
-                <div class="frame-header"><span>ml_pipeline.ipynb</span><span>2 STARS</span></div>
-                <div class="frame-media-box frame-light-surface">
-                  <img src="assets/ml.jpg" alt="Machine learning project visual" loading="lazy" decoding="async">
-                </div>
-                <div class="frame-meta"><span>Crop &amp; Movie ML</span><span>Scikit-learn</span></div>
-              </div>
-              <span class="project-badge">Applied ML</span>
-            </div>
-            <div class="project-info">
-              <div class="project-topline"><span>06 · ML Pipelines</span><span class="project-index">06 / 08</span></div>
-              <h3>PROJECT-MACHINE-LEARNING-</h3>
-              <p>Applied ML notebooks covering Crop Recommendation, Movie Recommender System, and Olist E-Commerce predictive analytics.</p>
-              <div class="project-tags"><span>Python</span><span>Scikit-learn</span><span>Pandas</span><span>Jupyter</span></div>
-              <div class="project-actions">
-                <button type="button" class="open-project">Explore project ↗</button>
-                <a href="https://github.com/Bhargavasood07/PROJECT-MACHINE-LEARNING-" target="_blank" rel="noopener">View repository ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 07: Internship-Projects-Yuva-intern-DA- -->
-          <article class="project-card glass spotlight-card reveal"
-            data-category="data"
-            data-project-title="Internship-Projects-Yuva-intern-DA-"
-            data-project-type="Data Analytics &amp; Forecasting"
-            data-project-description="Four-week Agribusiness Data Intelligence project analyzing 5,557 real-world Indian agricultural market-price records across states, commodities, and grades. Combines Pandas/NumPy data cleaning, Matplotlib/Seaborn/Plotly visual reporting, and Random Forest Regression evaluated via MAE, RMSE, R², and MAPE."
-            data-project-tags="Python,Pandas,Plotly,Random Forest,EDA"
-            data-project-repo="https://github.com/Bhargavasood07/Internship-Projects-Yuva-intern-DA-"
-            data-project-demo="">
-            <div class="project-visual art-data">
-              <div class="visual-grid" aria-hidden="true"></div>
-              <div class="visual-frame zoom-target">
-                <div class="frame-header"><span>agribusiness_da.ipynb</span><span>5,557 ROWS</span></div>
-                <div class="frame-media-box frame-light-surface">
-                  <img src="assets/matplot.png" alt="Data visualization chart" loading="lazy" decoding="async">
-                </div>
-                <div class="frame-meta"><span>Price Forecasting</span><span>Random Forest</span></div>
-              </div>
-              <span class="project-badge">Data Analytics</span>
-            </div>
-            <div class="project-info">
-              <div class="project-topline"><span>07 · Data Analytics</span><span class="project-index">07 / 08</span></div>
-              <h3>Internship-Projects-Yuva-intern-DA-</h3>
-              <p>Agribusiness price intelligence on 5,557 market records using Pandas, Plotly, Seaborn, and Random Forest price regression.</p>
-              <div class="project-tags"><span>Python</span><span>Pandas</span><span>Plotly</span><span>Random Forest</span></div>
-              <div class="project-actions">
-                <button type="button" class="open-project">Explore project ↗</button>
-                <a href="https://github.com/Bhargavasood07/Internship-Projects-Yuva-intern-DA-" target="_blank" rel="noopener">View repository ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 08: Internship-Projects-Cognifyz-pvt-solution-DS- -->
-          <article class="project-card glass spotlight-card reveal"
-            data-category="data"
-            data-project-title="Internship-Projects-Cognifyz-pvt-solution-DS-"
-            data-project-type="Data Science Internship"
-            data-project-description="Progressive Data Science internship portfolio at Cognifyz Technologies transforming real-world restaurant datasets into strategic insights across exploratory data analysis, geospatial/cuisine trend analysis, feature engineering, and predictive modeling."
-            data-project-tags="Python,EDA,Feature Engineering,Predictive ML,Jupyter"
-            data-project-repo="https://github.com/Bhargavasood07/Internship-Projects-Cognifyz-pvt-solution-DS-"
-            data-project-demo="">
-            <div class="project-visual art-github">
-              <div class="visual-grid" aria-hidden="true"></div>
-              <div class="project-visual-art zoom-target">
-                <div class="art-top"><i></i><i></i><i></i><span>cognifyz · ds track</span></div>
-                <div class="art-word">COGNIFYZ<span class="accent">.DS</span></div>
-                <div class="art-sub">Restaurant Insights · Modeling</div>
-                <div class="art-bars"><span></span><span></span><span></span></div>
-              </div>
-              <span class="project-badge">Data Science</span>
-            </div>
-            <div class="project-info">
-              <div class="project-topline"><span>08 · Data Science</span><span class="project-index">08 / 08</span></div>
-              <h3>Internship-Projects-Cognifyz-pvt-solution-DS-</h3>
-              <p>Multi-level Data Science internship portfolio turning restaurant datasets into insights via EDA, feature engineering, and predictive ML.</p>
-              <div class="project-tags"><span>Python</span><span>EDA</span><span>Feature Engineering</span><span>Jupyter</span></div>
-              <div class="project-actions">
-                <button type="button" class="open-project">Explore project ↗</button>
-                <a href="https://github.com/Bhargavasood07/Internship-Projects-Cognifyz-pvt-solution-DS-" target="_blank" rel="noopener">View repository ↗</a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 06 — Career Snapshot / Resume -->
-    <section class="section" id="resume">
-      <div class="container">
-        <div class="resume-panel glass spotlight-card reveal">
-          <div>
-            <span class="section-kicker">06 — Career snapshot</span>
-            <h3>Focused on learning.<br><span class="accent">Ready to contribute.</span></h3>
-            <p>My resume brings together education, technical skills, internships, certifications and selected projects in AI &amp; Data Science, machine learning, analytics and web development.</p>
-            <div class="resume-facts">
-              <span>B.Tech AI &amp; DS</span>
-              <span>Machine Learning</span>
-              <span>Data Analytics</span>
-              <span>Projects &amp; Internships</span>
-            </div>
-          </div>
-          <div class="resume-action">
-            <a class="button button-primary magnetic" href="ref/Bhargava_Sood_Resume%20(1).pdf" target="_blank" rel="noopener">
-              <span class="btn-label">Open my resume</span>
-              <span class="button-arrow" aria-hidden="true">↗</span>
-            </a>
-            <small>PDF · Bhargava Sood</small>
-            <a class="text-link" href="ref/Bhargava_Sood_Resume%20(1).pdf" download>Download PDF ↓</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 07 — Contact -->
-    <section class="section" id="contact">
-      <div class="container">
-        <div class="section-heading reveal">
-          <div>
-            <span class="section-kicker">07 — Get in touch</span>
-            <h2>Have something<br><span class="accent">in mind?</span></h2>
+    <!-- 10. CONTACT -->
+    <section class="section section-alt" id="contact">
+      <div class="container contact-layout">
+        <div class="contact-info">
+          <span class="section-index">08 — Contact</span>
+          <h2>Let's connect.</h2>
+          <p class="section-sub">Reach out directly via email, LinkedIn, or the message composer alongside.</p>
+
+          <dl class="contact-dl">
+            <div>
+              <dt>Email</dt>
+              <dd>
+                <a href="mailto:bhargavasood5@gmail.com">bhargavasood5@gmail.com</a>
+                <button class="copy-btn" type="button" id="copyEmail">Copy</button>
+              </dd>
+            </div>
+            <div>
+              <dt>Phone / WhatsApp</dt>
+              <dd><a href="https://wa.me/919891773680" target="_blank" rel="noopener">+91 9891773680 ↗</a></dd>
+            </div>
+            <div>
+              <dt>Location</dt>
+              <dd>Noida / Delhi, India</dd>
+            </div>
+            <div>
+              <dt>Availability</dt>
+              <dd>Open to internships &amp; entry-level roles</dd>
+            </div>
+            <div>
+              <dt>Local Time (IST)</dt>
+              <dd id="contactClock">--:--:--</dd>
+            </div>
+          </dl>
+
+          <div class="contact-socials">
+            <a href="https://github.com/Bhargavasood07" target="_blank" rel="noopener">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/bhargava-sood-5134b2306" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a href="https://x.com/BhargavaSo95996" target="_blank" rel="noopener">X ↗</a>
+            <a href="https://www.youtube.com/@BhargavaSood-e2j" target="_blank" rel="noopener">YouTube ↗</a>
           </div>
-          <p>For internship opportunities, project work, collaboration or a thoughtful technical conversation — I'd be glad to connect.</p>
         </div>
 
-        <div class="contact-grid">
-          <article class="contact-copy glass spotlight-card reveal">
-            <span class="micro-label">Let's talk</span>
-            <h3>Let's make<br>something useful.</h3>
-            <p>Reach out through email or connect with me on the platforms below.</p>
+        <div class="contact-form-card">
+          <h3>Prepare an Inquiry</h3>
+          <p class="form-privacy">No third-party tracking. Submitting validates your message, copies a backup to your clipboard if permitted, and opens your default email client addressed to bhargavasood5@gmail.com.</p>
 
-            <div class="contact-details-list">
-              <div class="contact-detail">
-                <span class="contact-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                </span>
-                <div>
-                  <small>Email</small>
-                  <strong>bhargavasood5@gmail.com</strong>
-                </div>
+          <form id="contactForm" novalidate>
+            <!-- Honeypot spam trap -->
+            <div class="hp-field" aria-hidden="true">
+              <label for="website">Leave blank</label>
+              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="cName">Name <span aria-hidden="true">*</span></label>
+                <input id="cName" name="name" type="text" placeholder="Your full name" autocomplete="name" required>
               </div>
-
-              <div class="contact-detail">
-                <span class="contact-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                </span>
-                <div>
-                  <small>Phone</small>
-                  <strong>+91 9891773680</strong>
-                </div>
-              </div>
-
-              <div class="contact-detail">
-                <span class="contact-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-                </span>
-                <div>
-                  <small>Location</small>
-                  <strong>Noida, Uttar Pradesh, India</strong>
-                </div>
+              <div class="field">
+                <label for="cEmail">Email <span aria-hidden="true">*</span></label>
+                <input id="cEmail" name="email" type="email" placeholder="you@company.com" autocomplete="email" required>
               </div>
             </div>
 
-            <div class="socials" aria-label="Social links">
-              <a class="magnetic" href="https://github.com/Bhargavasood07" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
-                <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-1.93c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-              </a>
-              <a class="magnetic" href="https://www.linkedin.com/in/bhargava-sood-5134b2306" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
-                <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5a1.96 1.96 0 1 0 0 3.92 1.96 1.96 0 0 0 0-3.92ZM20.44 13.1c0-3.04-1.62-4.46-3.79-4.46-1.75 0-2.53.96-2.97 1.64V8.5h-3.37c.04.96 0 11 0 11h3.37v-6.14c0-.33.02-.66.12-.89.26-.66.86-1.34 1.87-1.34 1.32 0 1.85 1.01 1.85 2.48v5.89h3.37l.01-6.4Z"/></svg>
-              </a>
-              <a class="magnetic" href="https://x.com/BhargavaSo95996" target="_blank" rel="noopener" aria-label="X" title="X">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z"/></svg>
-              </a>
-              <a class="magnetic" href="https://instagram.com/yourusername" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
-                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-              </a>
-              <a class="magnetic" href="https://www.youtube.com/@BhargavaSood-e2j" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube">
-                <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M23.5 6.2a3.01 3.01 0 0 0-2.12-2.13C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.52A3.01 3.01 0 0 0 .5 6.2 31.2 31.2 0 0 0 0 12a31.2 31.2 0 0 0 .5 5.8 3.01 3.01 0 0 0 2.12 2.13c1.88.52 9.38.52 9.38.52s7.5 0 9.38-.52a3.01 3.01 0 0 0 2.12-2.13c.35-1.92.5-3.86.5-5.8 0-1.94-.15-3.88-.5-5.8ZM9.55 15.57V8.43L15.82 12l-6.27 3.57Z"/></svg>
-              </a>
-              <a class="magnetic" href="https://wa.me/919891773680" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">
-                <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M12.04 2C6.51 2 2 6.49 2 12.01c0 1.77.46 3.5 1.34 5.02L2 22l5.1-1.33a10 10 0 0 0 4.94 1.3h.01c5.52 0 10-4.49 10-10C22.05 6.49 17.56 2 12.04 2Zm5.82 14.23c-.25.7-1.44 1.33-2 1.42-.52.08-1.18.11-1.91-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5-4.38-5.15-4.58-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38.2 0 .41 0 .59.01.19.01.44-.07.69.53.25.6.85 2.08.93 2.23.08.15.13.33.02.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.53-.15.15-.31.32-.13.62.18.3.78 1.29 1.67 2.09 1.15 1.03 2.12 1.35 2.42 1.5.3.15.48.13.65-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.99.3.15.5.23.58.35.07.13.07.73-.18 1.43Z"/></svg>
-              </a>
+            <div class="form-row">
+              <div class="field">
+                <label for="cOrg">Organisation</label>
+                <input id="cOrg" name="organisation" type="text" placeholder="Company or college" autocomplete="organization">
+              </div>
+              <div class="field">
+                <label for="cType">Opportunity Type <span aria-hidden="true">*</span></label>
+                <select id="cType" name="opportunityType" required>
+                  <option value="">Select an option</option>
+                  <option value="Internship">Internship</option>
+                  <option value="Entry-Level Role">Entry-Level Role</option>
+                  <option value="Project Collaboration">Project Collaboration</option>
+                  <option value="General Inquiry">General Inquiry</option>
+                </select>
+              </div>
             </div>
 
-            <button class="copy-email-btn magnetic" type="button" id="copyEmail">
-              <span class="copy-icon" aria-hidden="true">⧉</span>
-              <span class="copy-label" id="copyEmailText">Copy email address</span>
-              <span class="button-arrow" aria-hidden="true">↗</span>
-            </button>
-          </article>
+            <div class="field">
+              <label for="cMessage">Message <span aria-hidden="true">*</span></label>
+              <textarea id="cMessage" name="message" rows="4" placeholder="Share role details, timeline, or project context..." required></textarea>
+            </div>
 
-          <article class="contact-box glass spotlight-card reveal">
-            <h3>Send a message</h3>
-            <p>This form prepares an email in your default mail app. It does not send data to a third-party server.</p>
-            <form id="contactForm">
-              <div class="form-grid">
-                <div class="field">
-                  <label for="name">Your name</label>
-                  <input id="name" name="name" type="text" placeholder="Full name" autocomplete="name" required>
-                </div>
-                <div class="field">
-                  <label for="mobile">Mobile</label>
-                  <input id="mobile" name="mobile" type="tel" placeholder="Your number" autocomplete="tel">
-                </div>
-                <div class="field full">
-                  <label for="email">Email address</label>
-                  <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
-                </div>
-                <div class="field full">
-                  <label for="subject">Subject</label>
-                  <input id="subject" name="subject" type="text" placeholder="What would you like to discuss?" required>
-                </div>
-                <div class="field full">
-                  <label for="message">Message</label>
-                  <textarea id="message" name="message" placeholder="Write your message..." required></textarea>
-                </div>
-              </div>
-              <div class="form-foot">
-                <button class="button button-primary magnetic" type="submit">
-                  <span class="btn-label">Prepare email</span>
-                  <span class="button-arrow" aria-hidden="true">↗</span>
-                </button>
-                <span class="form-note" id="formStatus" role="status" aria-live="polite">Opens your email application.</span>
-              </div>
-            </form>
-          </article>
+            <div class="form-actions">
+              <button class="btn btn-primary" id="submitBtn" type="submit">
+                <span id="submitBtnLabel">Open Email Draft ↗</span>
+              </button>
+              <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+            </div>
+          </form>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Oversized Signature Footer -->
-  <footer class="footer">
+  <!-- 11. FOOTER -->
+  <footer class="site-footer" id="footer">
     <div class="container">
-      <div class="footer-top reveal">
-        <div class="footer-headline-wrap">
-          <span class="section-kicker">Thanks for stopping by</span>
-          <p class="footer-title">Let's build<br><span>what's next.</span></p>
+      <div class="footer-data-line" aria-hidden="true">
+        <span class="footer-line-bar"></span>
+        <span class="footer-cursor">_</span>
+      </div>
+
+      <div class="footer-top">
+        <div>
+          <strong class="footer-name">Bhargava Sood</strong>
+          <p class="footer-role">AI &amp; Data Science · Delhi, India</p>
         </div>
-        <div class="footer-side">
-          <p>Curiosity in. Ideas out. Always learning, always building.</p>
-          <a class="footer-say-hello" href="mailto:bhargavasood5@gmail.com">Say hello ↗</a>
+
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="#about">About</a>
+          <a href="#journey">Journey</a>
+          <a href="#skills">Skills</a>
+          <a href="#featured-work">Work</a>
+          <a href="#resume">Resume</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="footer-socials">
+          <a href="https://github.com/Bhargavasood07" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/bhargava-sood-5134b2306" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://x.com/BhargavaSo95996" target="_blank" rel="noopener">X</a>
+          <a href="https://www.youtube.com/@BhargavaSood-e2j" target="_blank" rel="noopener">YouTube</a>
         </div>
       </div>
 
-      <div class="footer-signature reveal" aria-hidden="true">BHARGAVA SOOD</div>
-
       <div class="footer-bottom">
-        <span>© <span id="year"></span> <strong>Bhargava Sood</strong>. All rights reserved.</span>
-        <span>Designed with intention · Built with code</span>
-        <button class="back-top magnetic" id="backTop" type="button" aria-label="Back to top">↑</button>
+        <span>© <span id="year">2026</span> Bhargava Sood.</span>
+        <span>Built with semantic HTML, CSS, GSAP &amp; Lenis.</span>
+        <a href="#home" class="back-top-link">Back to top ↑</a>
       </div>
     </div>
   </footer>
 
-  <!-- Toast Notification -->
-  <div class="toast" id="toast" role="status" aria-live="polite">
-    <span class="toast-dot" aria-hidden="true"></span>
-    <span id="toastText">Copied! Email ready to paste.</span>
-  </div>
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- Desktop Precision Cursor Ring -->
-  <div class="cursor-ring" id="cursorRing" aria-hidden="true">
-    <span class="cursor-label" id="cursorLabel"></span>
-  </div>
-
-  <!-- Project Details Modal -->
-  <dialog id="projectModal" aria-labelledby="modalTitle">
+  <!-- Accessible Case Study Modal -->
+  <dialog id="projectModal" aria-labelledby="modalTitle" aria-describedby="modalBuilt">
     <div class="modal-inner">
-      <div class="modal-top">
-        <span class="micro-label" id="modalType">Project overview</span>
-        <button class="modal-close" type="button" id="modalClose" aria-label="Close dialog">×</button>
+      <div class="modal-head">
+        <span class="section-index" id="modalCategory">Project Case Study</span>
+        <button class="modal-close" id="modalClose" type="button" aria-label="Close case study dialog">×</button>
       </div>
-      <h3 id="modalTitle">Project title</h3>
-      <p id="modalDescription"></p>
-      <div class="modal-tags" id="modalTags"></div>
+      <h3 id="modalTitle">Project Title</h3>
+      <dl class="modal-facts">
+        <div><dt>Problem</dt><dd id="modalProblem"></dd></div>
+        <div><dt>What Bhargava Built</dt><dd id="modalBuilt"></dd></div>
+        <div><dt>Role &amp; Status</dt><dd id="modalMeta"></dd></div>
+      </dl>
+      <ul class="modal-tags" id="modalTags"></ul>
       <div class="modal-actions">
-        <a class="button button-primary" id="modalDemo" href="#" target="_blank" rel="noopener">Live demo ↗</a>
-        <a class="button button-ghost" id="modalRepo" href="#" target="_blank" rel="noopener">View repository ↗</a>
+        <a class="btn btn-primary" id="modalDemo" href="#" target="_blank" rel="noopener">Live Demo ↗</a>
+        <a class="btn btn-outline" id="modalRepo" href="#" target="_blank" rel="noopener">Source Code ↗</a>
       </div>
     </div>
   </dialog>
 
-  <!-- GSAP, ScrollTrigger & Lenis via CDN -->
+  <!-- Primary Motion Stack: GSAP + ScrollTrigger + Lenis -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
