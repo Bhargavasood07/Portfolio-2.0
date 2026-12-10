@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://portfoliobhargavasood.vercel.app/sitemap.xml

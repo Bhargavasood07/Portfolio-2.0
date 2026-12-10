@@ -1,95 +1,133 @@
 /* ==========================================================================
-   Bhargava Sood — A1-Inspired Editorial Scroll Motion & Interactions
-   Primary Motion Stack: GSAP 3.12.5 + ScrollTrigger + Lenis 1.1.18
+   Bhargava Sood — Portfolio v2 Motion & Interactions
+   Stack: Vanilla JS + GSAP (ScrollTrigger, matchMedia) + Lenis
    ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
   "use strict";
 
-  const $ = (sel, root = document) => root.querySelector(sel);
-  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const hasGSAP = Boolean(window.gsap && window.ScrollTrigger);
 
+  if (hasGSAP && !prefersReducedMotion) {
+    document.documentElement.classList.add("js-ready");
+  }
+
   /* ------------------------------------------------------------------------
-     1. Year & Live IST Clocks
+     1. Footer Year & Live Delhi / India Local Time
      ------------------------------------------------------------------------ */
   const yearEl = $("#year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-  const updateISTClocks = () => {
-    const formatted = new Intl.DateTimeFormat("en-IN", {
+  const clockEl = $("#localClock");
+  const updateClock = () => {
+    if (!clockEl) return;
+    clockEl.textContent = new Intl.DateTimeFormat("en-IN", {
       timeZone: "Asia/Kolkata",
       hour: "2-digit",
       minute: "2-digit",
       second: "2-digit",
       hour12: false
     }).format(new Date());
-
-    const localClock = $("#localClock");
-    const contactClock = $("#contactClock");
-    if (localClock) localClock.textContent = formatted;
-    if (contactClock) contactClock.textContent = `${formatted} IST`;
   };
-  updateISTClocks();
-  window.setInterval(updateISTClocks, 1000);
+  updateClock();
+  window.setInterval(updateClock, 1000);
 
   /* ------------------------------------------------------------------------
-     2. Lenis Smooth Scroll + Header Show/Hide + Top Progress Line
+     2. Mobile Navigation Drawer & Active Section Observer
      ------------------------------------------------------------------------ */
-  let lenis = null;
-  const siteHeader = $("#siteHeader");
-  const topProgress = $("#topProgress");
   const menuToggle = $("#menuToggle");
-  const navList = $("#navList");
-  let lastScrollY = window.scrollY || 0;
+  const navLinks = $("#navLinks");
+  const topbar = $(".topbar");
 
-  const updateHeaderAndProgress = (scrollY) => {
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    const ratio = Math.min(1, Math.max(0, scrollY / maxScroll));
-    if (topProgress) {
-      topProgress.style.transform = `scaleX(${ratio.toFixed(4)})`;
+  const closeMobileMenu = () => {
+    if (!navLinks || !menuToggle) return;
+    navLinks.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+  };
+
+  if (menuToggle && navLinks) {
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    $$(".nav-link", navLinks).forEach((link) => {
+      link.addEventListener("click", closeMobileMenu);
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!navLinks.contains(event.target) && !menuToggle.contains(event.target)) {
+        closeMobileMenu();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeMobileMenu();
+    });
+  }
+
+  const navAnchors = $$(".nav-link");
+  const observedSections = navAnchors
+    .map((link) => $(link.getAttribute("href")))
+    .filter(Boolean);
+
+  if ("IntersectionObserver" in window && observedSections.length) {
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          navAnchors.forEach((link) => {
+            link.classList.toggle("active", link.getAttribute("href") === `#${entry.target.id}`);
+          });
+        });
+      },
+      { rootMargin: "-36% 0px -54% 0px", threshold: 0 }
+    );
+    observedSections.forEach((section) => sectionObserver.observe(section));
+  }
+
+  /* ------------------------------------------------------------------------
+     3. Lenis Smooth Scrolling + Scroll Progress Hairline
+     ------------------------------------------------------------------------ */
+  let lenisInstance = null;
+  const scrollProgressEl = $("#scrollProgress");
+
+  const updateScrollChrome = (scrollY) => {
+    if (topbar) {
+      topbar.classList.toggle("scrolled", scrollY > 36);
     }
-
-    if (!siteHeader) return;
-    siteHeader.classList.toggle("is-scrolled", scrollY > 80);
-
-    const menuOpen = navList && navList.classList.contains("open");
-    const focusInHeader = siteHeader.contains(document.activeElement);
-    const delta = scrollY - lastScrollY;
-
-    if (scrollY <= 80 || menuOpen || focusInHeader) {
-      siteHeader.classList.remove("is-hidden");
-    } else if (delta > 6 && scrollY > 140) {
-      siteHeader.classList.add("is-hidden");
-    } else if (delta < -4) {
-      siteHeader.classList.remove("is-hidden");
+    if (scrollProgressEl) {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const ratio = Math.min(1, Math.max(0, scrollY / maxScroll));
+      scrollProgressEl.style.transform = `scaleX(${ratio.toFixed(4)})`;
     }
-
-    lastScrollY = scrollY;
   };
 
   if (!prefersReducedMotion && window.Lenis) {
-    lenis = new Lenis({
-      duration: 1.0,
+    lenisInstance = new Lenis({
+      duration: 1.08,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      wheelMultiplier: 0.95,
-      touchMultiplier: 1.0
+      wheelMultiplier: 0.92,
+      touchMultiplier: 1.1,
+      anchors: true
     });
 
-    lenis.on("scroll", ({ scroll }) => {
-      updateHeaderAndProgress(scroll);
+    lenisInstance.on("scroll", ({ scroll }) => {
+      updateScrollChrome(scroll);
       if (hasGSAP) window.ScrollTrigger.update();
     });
 
     if (hasGSAP) {
-      window.gsap.ticker.add((time) => lenis.raf(time * 1000));
+      window.gsap.ticker.add((time) => lenisInstance.raf(time * 1000));
       window.gsap.ticker.lagSmoothing(0);
     } else {
       const raf = (time) => {
-        lenis.raf(time);
+        lenisInstance.raf(time);
         requestAnimationFrame(raf);
       };
       requestAnimationFrame(raf);
@@ -97,611 +135,741 @@ document.addEventListener("DOMContentLoaded", () => {
   } else {
     window.addEventListener(
       "scroll",
-      () => updateHeaderAndProgress(window.scrollY || window.pageYOffset),
+      () => updateScrollChrome(window.scrollY || window.pageYOffset),
       { passive: true }
     );
   }
-  updateHeaderAndProgress(window.scrollY || 0);
+  updateScrollChrome(window.scrollY || 0);
+
+  const backTopBtn = $("#backTop");
+  if (backTopBtn) {
+    backTopBtn.addEventListener("click", () => {
+      if (lenisInstance) {
+        lenisInstance.scrollTo(0);
+      } else {
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
+      }
+    });
+  }
 
   /* ------------------------------------------------------------------------
-     3. Accessible Mobile Menu & Smooth Anchor History / Focus
+     4. Preloader Curtain Reveal + Kinetic Hero Entrance
      ------------------------------------------------------------------------ */
-  const closeMenu = () => {
-    if (!navList || !menuToggle) return;
-    navList.classList.remove("open");
-    menuToggle.setAttribute("aria-expanded", "false");
+  const preloader = $("#preloader");
+  const preloaderBar = $("#preloaderBar");
+  const preloaderPercent = $("#preloaderPercent");
+  const heroLines = $$(".hero-line");
+  const heroItems = $$(".hero-anim");
+  let heroPlayed = false;
+
+  const playHeroEntrance = () => {
+    if (heroPlayed) return;
+    heroPlayed = true;
+
+    if (!hasGSAP || prefersReducedMotion) return;
+
+    const heroCard = $("#heroCard");
+    const tl = window.gsap.timeline({ defaults: { ease: "power4.out" } });
+    tl.fromTo(
+      heroLines,
+      { yPercent: 118, rotationX: 26, opacity: 0, transformOrigin: "50% 100%" },
+      { yPercent: 0, rotationX: 0, opacity: 1, duration: 0.95, stagger: 0.11, clearProps: "transform" }
+    ).fromTo(
+      heroItems,
+      { y: 24, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.78, stagger: 0.065, clearProps: "transform" },
+      "-=0.58"
+    );
+
+    if (heroCard) {
+      tl.fromTo(
+        heroCard,
+        { scale: 0.92, opacity: 0 },
+        { scale: 1, opacity: 1, duration: 0.9, ease: "power3.out" },
+        "-=0.7"
+      );
+    }
   };
 
-  if (menuToggle && navList) {
-    menuToggle.addEventListener("click", () => {
-      const isOpen = navList.classList.toggle("open");
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
-      if (isOpen && siteHeader) siteHeader.classList.remove("is-hidden");
-    });
+  const dismissPreloader = () => {
+    if (!preloader || preloader.dataset.done === "1") return;
+    preloader.dataset.done = "1";
 
-    document.addEventListener("click", (event) => {
-      if (!navList.contains(event.target) && !menuToggle.contains(event.target)) {
-        closeMenu();
+    if (!hasGSAP || prefersReducedMotion) {
+      preloader.remove();
+      playHeroEntrance();
+      return;
+    }
+
+    const counter = { value: 0 };
+    const tl = window.gsap.timeline({
+      onComplete: () => {
+        preloader.remove();
+        playHeroEntrance();
       }
     });
 
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") closeMenu();
-    });
-  }
-
-  // Smooth anchor scrolling preserving history and keyboard focus
-  $$('a[href^="#"]').forEach((anchor) => {
-    anchor.addEventListener("click", (event) => {
-      const href = anchor.getAttribute("href");
-      if (!href || href === "#") return;
-      const target = $(href);
-      if (!target) return;
-
-      event.preventDefault();
-      closeMenu();
-
-      if (window.history && window.history.pushState) {
-        window.history.pushState(null, "", href);
+    tl.to(counter, {
+      value: 100,
+      duration: 0.65,
+      ease: "power2.out",
+      onUpdate: () => {
+        const val = Math.round(counter.value);
+        if (preloaderPercent) {
+          preloaderPercent.textContent = `${String(val).padStart(2, "0")}%`;
+        }
+        if (preloaderBar) {
+          preloaderBar.style.transform = `scaleX(${val / 100})`;
+        }
       }
-
-      if (lenis && !prefersReducedMotion) {
-        lenis.scrollTo(target, { offset: -76 });
-      } else {
-        target.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
-      }
-
-      if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
-      target.focus({ preventScroll: true });
+    }).to(preloader, {
+      yPercent: -100,
+      duration: 0.75,
+      ease: "power4.inOut"
     });
-  });
+  };
 
-  // Active nav section tracking
-  const navLinks = $$(".nav-link");
-  const navTargets = navLinks.map((l) => $(l.getAttribute("href"))).filter(Boolean);
-  if ("IntersectionObserver" in window && navTargets.length) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          navLinks.forEach((link) => {
-            link.classList.toggle("active", link.getAttribute("href") === `#${entry.target.id}`);
-          });
-        });
-      },
-      { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
-    );
-    navTargets.forEach((sec) => observer.observe(sec));
+  if (prefersReducedMotion || !hasGSAP) {
+    if (preloader) preloader.remove();
+  } else {
+    window.gsap.set(heroLines, { yPercent: 118, rotationX: 26, opacity: 0, transformPerspective: 800 });
+    window.gsap.set(heroItems, { y: 24, opacity: 0 });
+    if (document.readyState === "complete") {
+      dismissPreloader();
+    } else {
+      window.addEventListener("load", dismissPreloader, { once: true });
+    }
+    window.setTimeout(dismissPreloader, 2200);
   }
 
   /* ------------------------------------------------------------------------
-     4. Rotating Focus Text (Zero Layout Shift)
+     5. Kinetic Focus Phrase Rotator
      ------------------------------------------------------------------------ */
   const typedWord = $("#typedWord");
-  const focusPhrases = [
-    "Machine Learning",
-    "Data Analytics",
-    "Python Development",
-    "Frontend Projects"
-  ];
-  let focusIndex = 0;
+  const phrases = ["Machine Learning", "Data Analytics", "Python Development", "Frontend Projects"];
+  let phraseIdx = 0;
 
   if (typedWord && !prefersReducedMotion) {
     window.setInterval(() => {
-      focusIndex = (focusIndex + 1) % focusPhrases.length;
-      const next = focusPhrases[focusIndex];
+      phraseIdx = (phraseIdx + 1) % phrases.length;
+      const nextText = phrases[phraseIdx];
 
       if (hasGSAP) {
         window.gsap.to(typedWord, {
-          yPercent: -80,
+          yPercent: -90,
           opacity: 0,
-          duration: 0.22,
+          duration: 0.24,
           ease: "power2.in",
           onComplete: () => {
-            typedWord.textContent = next;
+            typedWord.textContent = nextText;
             window.gsap.fromTo(
               typedWord,
-              { yPercent: 80, opacity: 0 },
-              { yPercent: 0, opacity: 1, duration: 0.3, ease: "power3.out" }
+              { yPercent: 90, opacity: 0 },
+              { yPercent: 0, opacity: 1, duration: 0.34, ease: "power3.out" }
             );
           }
         });
       } else {
-        typedWord.textContent = next;
+        typedWord.textContent = nextText;
       }
-    }, 2800);
+    }, 2700);
   }
 
   /* ------------------------------------------------------------------------
-     5. Hero Entrance (< 1.4s total, no blocking preloader) & GSAP matchMedia
+     6. GSAP matchMedia: Responsive Scroll Animations & Desktop Studio Effects
      ------------------------------------------------------------------------ */
-  if (hasGSAP && !prefersReducedMotion) {
+  const revealAllFallback = () => {
+    $$(".reveal").forEach((el) => el.classList.add("is-visible"));
+  };
+
+  if (prefersReducedMotion) {
+    revealAllFallback();
+  } else if (hasGSAP) {
     window.gsap.registerPlugin(window.ScrollTrigger);
     const gsap = window.gsap;
     const ScrollTrigger = window.ScrollTrigger;
-
-    // Immediate non-blocking Hero Entrance (< 1.3s total)
-    const heroTl = gsap.timeline({ defaults: { ease: "power3.out" } });
-    heroTl
-      .from(".hero-grid-bg", { opacity: 0, duration: 0.3 })
-      .from(".hero-eyebrow", { opacity: 0, y: 12, duration: 0.35 }, 0.08)
-      .from(".hero-line", { yPercent: 105, duration: 0.65, stagger: 0.08 }, 0.14)
-      .from(
-        ".hero-lead, .hero-focus-row, .hero-ctas, .hero-availability",
-        { y: 18, opacity: 0, duration: 0.5, stagger: 0.06, clearProps: "transform" },
-        0.34
-      )
-      .fromTo(
-        ".portrait-clip",
-        { clipPath: "inset(100% 0% 0% 0%)" },
-        { clipPath: "inset(0% 0% 0% 0%)", duration: 0.72, ease: "expo.out", clearProps: "clipPath" },
-        0.24
-      )
-      .from("#heroDataDot", { scale: 0, opacity: 0, duration: 0.35 }, 0.75);
-
     const mm = gsap.matchMedia();
 
-    // Helper: Snapshot, Experiments, Highlights & Footer reveals
-    const setupCoreReveals = (yDist = 24) => {
-      // Snapshot strip (short fade-and-rise stagger, always crisp)
-      gsap.from(".snap-reveal", {
+    // Shared GPU reveal helper (transform + opacity only)
+    const setupScrollReveals = (yOffset, duration, withScale = false) => {
+      const revealEls = gsap.utils.toArray(".reveal");
+      gsap.set(revealEls, {
         opacity: 0,
-        y: 18,
-        duration: 0.55,
-        stagger: 0.05,
-        ease: "power2.out",
-        clearProps: "transform",
-        scrollTrigger: {
-          trigger: "#snapshot",
-          start: "top 92%",
-          once: true
-        }
+        y: yOffset,
+        scale: withScale ? 0.96 : 1
       });
 
-      // More Experiments 2-column row fade-and-rise
-      ScrollTrigger.batch(".exp-reveal", {
-        start: "top 90%",
+      ScrollTrigger.batch(revealEls, {
+        start: "top 91%",
         once: true,
         onEnter: (batch) => {
-          gsap.from(batch, {
-            opacity: 0,
-            y: 28,
-            duration: 0.6,
-            stagger: 0.07,
+          batch.forEach((el) => el.classList.add("is-visible"));
+          gsap.to(batch, {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration,
+            stagger: 0.085,
             ease: "power3.out",
             clearProps: "transform"
           });
         }
       });
 
-      // Highlights editorial line reveal
-      gsap.from(".highlight-reveal", {
-        opacity: 0,
-        clipPath: "inset(0% 100% 0% 0%)",
-        duration: 0.65,
-        stagger: 0.08,
-        ease: "power3.out",
-        clearProps: "clipPath",
-        scrollTrigger: {
-          trigger: ".highlights-list",
-          start: "top 90%",
-          once: true
-        }
-      });
-    };
-
-    // Helper: About Highlight Word-Opacity Scrub (one paragraph only)
-    const setupAboutWordScrub = () => {
-      const para = $("#aboutHighlight");
-      if (!para) return () => {};
-      const originalText = para.textContent.trim();
-      const words = originalText.split(/\s+/);
-      para.textContent = "";
-
-      const spans = words.map((word, idx) => {
-        const span = document.createElement("span");
-        span.className = "hl-word";
-        span.textContent = idx < words.length - 1 ? `${word} ` : word;
-        para.append(span);
-        return span;
-      });
-
-      const tween = gsap.fromTo(
-        spans,
-        { opacity: 0.3 },
-        {
-          opacity: 1,
-          stagger: 0.04,
-          ease: "none",
-          scrollTrigger: {
-            trigger: para,
-            start: "top 82%",
-            end: "bottom 50%",
-            scrub: 0.6
-          }
-        }
-      );
-
-      return () => {
-        tween.scrollTrigger && tween.scrollTrigger.kill();
-        tween.kill();
-        para.textContent = originalText;
-      };
-    };
-
-    // DESKTOP (>= 1024px): Full Pinned Choreography + Horizontal Gallery
-    mm.add("(min-width: 1024px)", () => {
-      const cleanups = [];
-      setupCoreReveals(28);
-      cleanups.push(setupAboutWordScrub());
-
-      // Hero subtle scroll parallax (headline <= 8vh, portrait slower, indicator fades in first 8%)
-      gsap.to(".hero-copy", {
-        y: "-6vh",
-        ease: "none",
-        scrollTrigger: {
-          trigger: ".hero",
-          start: "top top",
-          end: "bottom top",
-          scrub: 0.6
-        }
-      });
-
-      gsap.to("#heroPortrait", {
-        y: "-3vh",
-        ease: "none",
-        scrollTrigger: {
-          trigger: ".hero",
-          start: "top top",
-          end: "bottom top",
-          scrub: 0.6
-        }
-      });
-
-      gsap.to("#scrollIndicator", {
-        opacity: 0,
-        y: 10,
-        ease: "none",
-        scrollTrigger: {
-          trigger: document.documentElement,
-          start: "top top",
-          end: "8% top",
-          scrub: true
-        }
-      });
-
-      gsap.to("#heroDataDot", {
-        y: 34,
-        ease: "none",
-        scrollTrigger: {
-          trigger: ".hero",
-          start: "top top",
-          end: "bottom top",
-          scrub: true
-        }
-      });
-
-      // Journey: Pinned Left Heading + Downward Vertical Data Rail + Active Entry Contrast
-      ScrollTrigger.create({
-        trigger: "#journeyTrack",
-        start: "top 110px",
-        end: "bottom 75%",
-        pin: "#journeyPin",
-        pinSpacing: false
-      });
-
-      gsap.fromTo(
-        "#journeyRail",
-        { scaleY: 0 },
-        {
-          scaleY: 1,
-          ease: "none",
-          scrollTrigger: {
-            trigger: "#journeyTrack",
-            start: "top 75%",
-            end: "bottom 68%",
-            scrub: 0.5
-          }
-        }
-      );
-
-      const entries = $$(".journey-entry");
-      entries.forEach((entry) => {
-        gsap.from(entry, {
-          opacity: 0.35,
-          y: 22,
-          duration: 0.6,
-          ease: "power2.out",
-          clearProps: "transform",
-          scrollTrigger: {
-            trigger: entry,
-            start: "top 82%",
-            end: "bottom 42%",
-            toggleClass: { targets: entry, className: "is-active" },
-            toggleActions: "play none none reverse"
-          }
-        });
-      });
-
-      // Skills: Pinned Header + Subtle Depth Stack (total scroll kept compact)
-      const skillCards = $$(".skill-card");
-      if (skillCards.length) {
-        ScrollTrigger.create({
-          trigger: "#skillsPinContainer",
-          start: "top 110px",
-          end: "bottom 72%",
-          pin: "#skillsHeader",
-          pinSpacing: false
-        });
-
+      // Cascade skill chips inside Bento stack
+      const bentoChips = gsap.utils.toArray(".bento-wide .skill-chip");
+      if (bentoChips.length) {
         gsap.fromTo(
-          "#skillsDataFill",
-          { scaleX: 0.16 },
+          bentoChips,
+          { opacity: 0, y: 12, scale: 0.92 },
           {
-            scaleX: 1,
-            ease: "none",
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.45,
+            stagger: 0.025,
+            ease: "power2.out",
+            clearProps: "transform",
             scrollTrigger: {
-              trigger: "#skillsStack",
-              start: "top 72%",
-              end: "bottom 70%",
-              scrub: 0.5
+              trigger: ".bento-wide",
+              start: "top 86%",
+              once: true
             }
           }
         );
-
-        skillCards.forEach((card, idx) => {
-          gsap.from(card, {
-            opacity: 0,
-            y: 30,
-            duration: 0.6,
-            ease: "power3.out",
-            clearProps: "transform",
-            scrollTrigger: {
-              trigger: card,
-              start: "top 88%",
-              once: true
-            }
-          });
-
-          if (idx < skillCards.length - 1) {
-            gsap.to(card, {
-              y: -16,
-              scale: 0.96,
-              ease: "none",
-              scrollTrigger: {
-                trigger: skillCards[idx + 1],
-                start: "top 80%",
-                end: "top 35%",
-                scrub: 0.5
-              }
-            });
-          }
-        });
       }
 
-      // Featured Work: Pinned Horizontal Gallery
-      const featuredPin = $("#featuredPin");
-      const featuredTrack = $("#featuredTrack");
-      const featuredIndexEl = $("#featuredIndex");
-      const featuredFill = $("#featuredProgressFill");
-      const flagshipCards = $$(".flagship-card");
-
-      if (featuredPin && featuredTrack && flagshipCards.length) {
-        const getScrollDistance = () => Math.max(0, featuredTrack.scrollWidth - window.innerWidth + 48);
-
-        const horizTween = gsap.to(featuredTrack, {
-          x: () => -getScrollDistance(),
-          ease: "none",
-          scrollTrigger: {
-            trigger: featuredPin,
-            start: "top 74px",
-            end: () => `+=${getScrollDistance()}`,
-            pin: true,
-            scrub: 0.65,
-            invalidateOnRefresh: true,
-            onUpdate: (self) => {
-              const p = self.progress;
-              if (featuredFill) {
-                featuredFill.style.transform = `scaleX(${Math.max(0.25, p).toFixed(4)})`;
-              }
-              if (featuredIndexEl) {
-                const activeIdx = Math.min(
-                  flagshipCards.length,
-                  Math.max(1, Math.round(p * (flagshipCards.length - 1)) + 1)
-                );
-                featuredIndexEl.textContent = String(activeIdx).padStart(2, "0");
-              }
-            }
-          }
-        });
-
-        // Subtle <= 6% internal visual parallax per flagship card
-        flagshipCards.forEach((card) => {
-          const inner = $(".visual-parallax-inner", card);
-          if (!inner) return;
+      // Draw vertical laser rails & stagger timeline items
+      gsap.utils.toArray(".timeline").forEach((timeline) => {
+        const rail = $(".timeline-rail", timeline);
+        const items = gsap.utils.toArray(".timeline-item", timeline);
+        if (rail) {
           gsap.fromTo(
-            inner,
-            { xPercent: -4 },
+            rail,
+            { scaleY: 0 },
             {
-              xPercent: 4,
-              ease: "none",
+              scaleY: 1,
+              duration: 1.1,
+              ease: "power2.out",
               scrollTrigger: {
-                trigger: card,
-                containerAnimation: horizTween,
-                start: "left right",
-                end: "right left",
-                scrub: true
+                trigger: timeline,
+                start: "top 85%",
+                once: true
               }
             }
           );
+        }
+        if (items.length) {
+          gsap.fromTo(
+            items,
+            { opacity: 0, x: -16 },
+            {
+              opacity: 1,
+              x: 0,
+              duration: 0.65,
+              stagger: 0.14,
+              ease: "power3.out",
+              clearProps: "transform",
+              scrollTrigger: {
+                trigger: timeline,
+                start: "top 85%",
+                once: true
+              }
+            }
+          );
+        }
+      });
+
+      // Animate skill meter scaleX bars on scroll
+      gsap.utils.toArray(".meter-fill").forEach((bar) => {
+        const targetLevel = parseFloat(getComputedStyle(bar).getPropertyValue("--level")) || 0.8;
+        gsap.fromTo(
+          bar,
+          { scaleX: 0 },
+          {
+            scaleX: targetLevel,
+            duration: 0.95,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: bar,
+              start: "top 92%",
+              once: true
+            }
+          }
+        );
+      });
+
+      // Stat counter count-up
+      gsap.utils.toArray(".counter").forEach((el) => {
+        const target = parseInt(el.dataset.target || "0", 10);
+        const pad = parseInt(el.dataset.pad || "0", 10);
+        const obj = { val: 0 };
+
+        gsap.to(obj, {
+          val: target,
+          duration: 1.35,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 92%",
+            once: true
+          },
+          onUpdate: () => {
+            const current = Math.round(obj.val);
+            el.textContent = pad > 0 ? String(current).padStart(pad, "0") : String(current);
+          }
+        });
+      });
+    };
+
+    // Interactive AI Neural Constellation Background (Desktop Only)
+    const initConstellation = () => {
+      const canvas = $("#bgCanvas");
+      if (!canvas) return () => {};
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return () => {};
+
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let rafId = 0;
+
+      const mouse = { x: -9999, y: -9999, active: false };
+      const nodeCount = Math.min(56, Math.max(32, Math.floor((width * height) / 28000)));
+      const linkDist = 135;
+      const mouseDist = 175;
+
+      const nodes = Array.from({ length: nodeCount }, (_, idx) => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.36,
+        vy: (Math.random() - 0.5) * 0.36,
+        r: Math.random() * 1.4 + 0.9,
+        color: idx % 3 === 0 ? "139, 124, 255" : "200, 241, 105"
+      }));
+
+      const resize = () => {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+
+      const onPointerMove = (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+        mouse.active = true;
+      };
+
+      const onPointerLeave = () => {
+        mouse.active = false;
+      };
+
+      resize();
+      window.addEventListener("resize", resize, { passive: true });
+      window.addEventListener("pointermove", onPointerMove, { passive: true });
+      document.addEventListener("mouseleave", onPointerLeave);
+
+      const render = () => {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          n.x += n.vx;
+          n.y += n.vy;
+
+          if (n.x < 0 || n.x > width) n.vx *= -1;
+          if (n.y < 0 || n.y > height) n.vy *= -1;
+
+          // Subtle mouse repulsion/gravity
+          if (mouse.active) {
+            const dx = mouse.x - n.x;
+            const dy = mouse.y - n.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < mouseDist && dist > 1) {
+              const force = (1 - dist / mouseDist) * 0.015;
+              n.vx += (dx / dist) * force;
+              n.vy += (dy / dist) * force;
+            }
+          }
+
+          // Clamp velocity so drift stays graceful
+          const speed = Math.hypot(n.vx, n.vy);
+          if (speed > 0.7) {
+            n.vx = (n.vx / speed) * 0.7;
+            n.vy = (n.vy / speed) * 0.7;
+          }
+
+          // Connect to nearby nodes
+          for (let j = i + 1; j < nodes.length; j++) {
+            const m = nodes[j];
+            const dx = n.x - m.x;
+            const dy = n.y - m.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < linkDist) {
+              const alpha = (1 - dist / linkDist) * 0.16;
+              ctx.strokeStyle = `rgba(200, 241, 105, ${alpha.toFixed(3)})`;
+              ctx.lineWidth = 0.75;
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(m.x, m.y);
+              ctx.stroke();
+            }
+          }
+
+          // Connect to pointer
+          if (mouse.active) {
+            const mdx = n.x - mouse.x;
+            const mdy = n.y - mouse.y;
+            const mdist = Math.hypot(mdx, mdy);
+            if (mdist < mouseDist) {
+              const alpha = (1 - mdist / mouseDist) * 0.28;
+              ctx.strokeStyle = `rgba(139, 124, 255, ${alpha.toFixed(3)})`;
+              ctx.lineWidth = 0.9;
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(mouse.x, mouse.y);
+              ctx.stroke();
+            }
+          }
+
+          ctx.fillStyle = `rgba(${n.color}, 0.55)`;
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        rafId = window.requestAnimationFrame(render);
+      };
+
+      rafId = window.requestAnimationFrame(render);
+
+      return () => {
+        window.cancelAnimationFrame(rafId);
+        window.removeEventListener("resize", resize);
+        window.removeEventListener("pointermove", onPointerMove);
+        document.removeEventListener("mouseleave", onPointerLeave);
+        ctx.clearRect(0, 0, width, height);
+      };
+    };
+
+    // DESKTOP (Fine pointer & >= 769px): Neural canvas, cursor ring, spotlights, 3D tilt, magnetic CTAs
+    mm.add("(min-width: 769px) and (pointer: fine)", () => {
+      setupScrollReveals(30, 0.85, true);
+
+      const cleanups = [initConstellation()];
+
+      // Precision trailing cursor ring
+      const cursorRing = $("#cursorRing");
+      const cursorLabel = $("#cursorLabel");
+      if (cursorRing) {
+        gsap.set(cursorRing, { scale: 0.48 });
+        const xTo = gsap.quickTo(cursorRing, "x", { duration: 0.18, ease: "power3.out" });
+        const yTo = gsap.quickTo(cursorRing, "y", { duration: 0.18, ease: "power3.out" });
+        const sTo = gsap.quickTo(cursorRing, "scale", { duration: 0.25, ease: "power3.out" });
+
+        const onMove = (e) => {
+          cursorRing.classList.add("active");
+          xTo(e.clientX);
+          yTo(e.clientY);
+        };
+        const onLeave = () => cursorRing.classList.remove("active");
+
+        window.addEventListener("pointermove", onMove, { passive: true });
+        document.addEventListener("mouseleave", onLeave);
+
+        const setCursorState = (state, text = "") => {
+          cursorRing.classList.toggle("is-hover", state === "hover");
+          cursorRing.classList.toggle("has-label", state === "label");
+          if (cursorLabel) cursorLabel.textContent = text;
+          sTo(state === "label" ? 1 : state === "hover" ? 0.82 : 0.48);
+        };
+
+        $$("a, button, .filter-pill, .skill-chip").forEach((el) => {
+          const enter = () => setCursorState("hover");
+          const leave = () => setCursorState("default");
+          el.addEventListener("mouseenter", enter);
+          el.addEventListener("mouseleave", leave);
+          cleanups.push(() => {
+            el.removeEventListener("mouseenter", enter);
+            el.removeEventListener("mouseleave", leave);
+          });
+        });
+
+        $$(".project-visual").forEach((el) => {
+          const enter = () => setCursorState("label", "OPEN");
+          const leave = () => setCursorState("default");
+          el.addEventListener("mouseenter", enter);
+          el.addEventListener("mouseleave", leave);
+          cleanups.push(() => {
+            el.removeEventListener("mouseenter", enter);
+            el.removeEventListener("mouseleave", leave);
+          });
+        });
+
+        cleanups.push(() => {
+          window.removeEventListener("pointermove", onMove);
+          document.removeEventListener("mouseleave", onLeave);
+          cursorRing.classList.remove("active", "is-hover", "has-label");
         });
       }
 
-      // Subtle Footer Lift & Reveal
-      gsap.from("#footer .container", {
-        opacity: 0.2,
-        y: 26,
-        duration: 0.65,
-        ease: "power2.out",
-        clearProps: "transform",
-        scrollTrigger: {
-          trigger: "#footer",
-          start: "top 92%",
-          once: true
-        }
+      // Hero interactive spotlight gradient
+      const hero = $(".hero");
+      if (hero) {
+        const onHeroMove = (event) => {
+          const rect = hero.getBoundingClientRect();
+          const x = ((event.clientX - rect.left) / rect.width) * 100;
+          const y = ((event.clientY - rect.top) / rect.height) * 100;
+          hero.style.setProperty("--pointer-x", `${x.toFixed(2)}%`);
+          hero.style.setProperty("--pointer-y", `${y.toFixed(2)}%`);
+        };
+        hero.addEventListener("pointermove", onHeroMove, { passive: true });
+        cleanups.push(() => hero.removeEventListener("pointermove", onHeroMove));
+      }
+
+      // Bento & project card surface radial spotlight
+      $$(".spotlight-card").forEach((card) => {
+        const onCardMove = (event) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--card-x", `${event.clientX - rect.left}px`);
+          card.style.setProperty("--card-y", `${event.clientY - rect.top}px`);
+        };
+        card.addEventListener("pointermove", onCardMove, { passive: true });
+        cleanups.push(() => card.removeEventListener("pointermove", onCardMove));
       });
 
-      return () => cleanups.forEach((fn) => fn && fn());
-    });
+      // Magnetic CTA buttons
+      $$(".magnetic").forEach((btn) => {
+        const xTo = gsap.quickTo(btn, "x", { duration: 0.35, ease: "power3.out" });
+        const yTo = gsap.quickTo(btn, "y", { duration: 0.35, ease: "power3.out" });
 
-    // TABLET (768px - 1023px): Simplified Vertical + Rail Draw
-    mm.add("(min-width: 768px) and (max-width: 1023px)", () => {
-      const cleanups = [];
-      setupCoreReveals(22);
-      cleanups.push(setupAboutWordScrub());
+        const onMove = (event) => {
+          const rect = btn.getBoundingClientRect();
+          const dx = event.clientX - rect.left - rect.width / 2;
+          const dy = event.clientY - rect.top - rect.height / 2;
+          xTo(dx * 0.24);
+          yTo(dy * 0.3);
+        };
 
-      gsap.fromTo(
-        "#journeyRail",
-        { scaleY: 0 },
-        {
-          scaleY: 1,
+        const onLeave = () => {
+          gsap.to(btn, { x: 0, y: 0, duration: 0.55, ease: "elastic.out(1, 0.45)" });
+        };
+
+        btn.addEventListener("pointermove", onMove, { passive: true });
+        btn.addEventListener("pointerleave", onLeave);
+        cleanups.push(() => {
+          btn.removeEventListener("pointermove", onMove);
+          btn.removeEventListener("pointerleave", onLeave);
+          gsap.set(btn, { clearProps: "transform" });
+        });
+      });
+
+      // Subtle 3D portrait card tilt + scroll parallax
+      const heroCard = $("#heroCard");
+      if (heroCard) {
+        const rxTo = gsap.quickTo(heroCard, "rotationX", { duration: 0.4, ease: "power3.out" });
+        const ryTo = gsap.quickTo(heroCard, "rotationY", { duration: 0.4, ease: "power3.out" });
+
+        const onCardMove = (event) => {
+          const rect = heroCard.getBoundingClientRect();
+          const px = (event.clientX - rect.left) / rect.width - 0.5;
+          const py = (event.clientY - rect.top) / rect.height - 0.5;
+          rxTo(py * -8);
+          ryTo(px * 8);
+        };
+
+        const onCardLeave = () => {
+          rxTo(0);
+          ryTo(0);
+        };
+
+        gsap.set(heroCard, { transformPerspective: 900, rotationZ: 1.5 });
+        heroCard.addEventListener("pointermove", onCardMove, { passive: true });
+        heroCard.addEventListener("pointerleave", onCardLeave);
+        cleanups.push(() => {
+          heroCard.removeEventListener("pointermove", onCardMove);
+          heroCard.removeEventListener("pointerleave", onCardLeave);
+          gsap.set(heroCard, { clearProps: "transform" });
+        });
+
+        gsap.to(heroCard, {
+          y: -28,
           ease: "none",
           scrollTrigger: {
-            trigger: "#journeyTrack",
-            start: "top 80%",
-            end: "bottom 75%",
-            scrub: 0.5
+            trigger: ".hero",
+            start: "top top",
+            end: "bottom top",
+            scrub: true
           }
-        }
-      );
-
-      $$(".flagship-card, .skill-card").forEach((card) => {
-        gsap.from(card, {
-          opacity: 0,
-          y: 24,
-          duration: 0.55,
-          ease: "power2.out",
-          clearProps: "transform",
-          scrollTrigger: { trigger: card, start: "top 90%", once: true }
         });
-      });
+      }
 
-      return () => cleanups.forEach((fn) => fn && fn());
+      // Scroll-scrubbed monumental footer signature reveal
+      const footerSig = $(".footer-signature");
+      if (footerSig) {
+        gsap.fromTo(
+          footerSig,
+          { y: 38, scale: 0.94 },
+          {
+            y: 0,
+            scale: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: ".footer",
+              start: "top 92%",
+              end: "bottom bottom",
+              scrub: 0.8
+            }
+          }
+        );
+      }
+
+      return () => cleanups.forEach((fn) => fn());
     });
 
-    // MOBILE (< 768px): Normal vertical flow, short fade-and-rise only, no pins
-    mm.add("(max-width: 767px)", () => {
-      setupCoreReveals(18);
-      $$(".journey-entry, .skill-card, .flagship-card").forEach((card) => {
-        gsap.from(card, {
-          opacity: 0,
-          y: 18,
-          duration: 0.5,
-          ease: "power2.out",
-          clearProps: "transform",
-          scrollTrigger: { trigger: card, start: "top 92%", once: true }
+    // MOBILE & TOUCH (Battery-friendly GPU reveals without heavy pointer listeners)
+    mm.add("(max-width: 768px), (pointer: coarse)", () => {
+      setupScrollReveals(18, 0.55, false);
+    });
+  } else if ("IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          }
         });
-      });
-    });
-
-    // Debounced resize + fonts/load ScrollTrigger refresh
-    let resizeTimer;
-    window.addEventListener("resize", () => {
-      window.clearTimeout(resizeTimer);
-      resizeTimer = window.setTimeout(() => ScrollTrigger.refresh(), 180);
-    });
-
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(() => ScrollTrigger.refresh());
-    }
-    window.addEventListener("load", () => ScrollTrigger.refresh(), { once: true });
+      },
+      { threshold: 0.1 }
+    );
+    $$(".reveal").forEach((el) => revealObserver.observe(el));
+  } else {
+    revealAllFallback();
   }
 
   /* ------------------------------------------------------------------------
-     6. Accessible Case Study Modal (Focus Return + Lenis Pause/Resume)
+     7. Project Category Filter Pills
+     ------------------------------------------------------------------------ */
+  const filterPills = $$(".filter-pill");
+  const projectCards = $$(".project-card");
+
+  if (filterPills.length && projectCards.length) {
+    filterPills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        const filter = pill.dataset.filter || "all";
+
+        filterPills.forEach((btn) => btn.classList.toggle("active", btn === pill));
+
+        const visibleCards = [];
+        projectCards.forEach((card) => {
+          const matches = filter === "all" || card.dataset.category === filter;
+          card.classList.toggle("is-filtered-out", !matches);
+          if (matches) {
+            card.classList.add("is-visible");
+            visibleCards.push(card);
+          }
+        });
+
+        if (hasGSAP && !prefersReducedMotion && visibleCards.length) {
+          window.gsap.killTweensOf(visibleCards);
+          window.gsap.fromTo(
+            visibleCards,
+            { opacity: 0, y: 18 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.45,
+              stagger: 0.05,
+              ease: "power3.out",
+              clearProps: "transform"
+            }
+          );
+          window.ScrollTrigger.refresh();
+        }
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     8. Project Details Modal Popup
      ------------------------------------------------------------------------ */
   const modal = $("#projectModal");
   const modalTitle = $("#modalTitle");
-  const modalCategory = $("#modalCategory");
-  const modalProblem = $("#modalProblem");
-  const modalBuilt = $("#modalBuilt");
-  const modalMeta = $("#modalMeta");
+  const modalType = $("#modalType");
+  const modalDescription = $("#modalDescription");
   const modalTags = $("#modalTags");
-  const modalDemo = $("#modalDemo");
   const modalRepo = $("#modalRepo");
+  const modalDemo = $("#modalDemo");
   const modalClose = $("#modalClose");
-  let lastFocusedTrigger = null;
 
-  const openModal = (card, triggerEl) => {
-    if (!modal || !card) return;
-    lastFocusedTrigger = triggerEl || document.activeElement;
-
+  const openProjectModal = (card) => {
+    if (!card || !modal) return;
     modalTitle.textContent = card.dataset.projectTitle || "Project";
-    modalCategory.textContent = card.dataset.projectCategory || "Case Study";
-    modalProblem.textContent = card.dataset.projectProblem || "";
-    modalBuilt.textContent = card.dataset.projectBuilt || "";
-
-    const role = card.dataset.projectRole || "";
-    const status = card.dataset.projectStatus || "";
-    modalMeta.textContent = [role, status].filter(Boolean).join(" · ");
+    modalType.textContent = card.dataset.projectType || "Project overview";
+    modalDescription.textContent = card.dataset.projectDescription || "";
 
     modalTags.replaceChildren();
-    (card.dataset.projectTech || "")
+    (card.dataset.projectTags || "")
       .split(",")
       .map((t) => t.trim())
       .filter(Boolean)
       .forEach((tag) => {
-        const li = document.createElement("li");
-        li.textContent = tag;
-        modalTags.append(li);
+        const chip = document.createElement("span");
+        chip.textContent = tag;
+        modalTags.append(chip);
       });
 
     modalRepo.href = card.dataset.projectRepo || "#";
-    const demo = (card.dataset.projectDemo || "").trim();
-    modalDemo.hidden = !demo;
-    if (demo) modalDemo.href = demo;
 
-    if (lenis) lenis.stop();
+    const demoUrl = (card.dataset.projectDemo || "").trim();
+    modalDemo.hidden = !demoUrl;
+    if (demoUrl) modalDemo.href = demoUrl;
+
     modal.showModal();
-    if (modalClose) modalClose.focus();
   };
 
-  $$(".open-case-modal").forEach((btn) => {
-    btn.addEventListener("click", () => openModal(btn.closest(".flagship-card"), btn));
+  $$(".open-project").forEach((button) => {
+    button.addEventListener("click", () => openProjectModal(button.closest(".project-card")));
   });
 
+  $$(".project-visual").forEach((visual) => {
+    visual.style.cursor = "pointer";
+    visual.addEventListener("click", () => openProjectModal(visual.closest(".project-card")));
+  });
+
+  const closeModal = () => {
+    if (modal && modal.open) modal.close();
+  };
+
+  if (modalClose) modalClose.addEventListener("click", closeModal);
   if (modal) {
-    modal.addEventListener("close", () => {
-      if (lenis) lenis.start();
-      if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === "function") {
-        lastFocusedTrigger.focus();
-      }
-      lastFocusedTrigger = null;
-    });
-
     modal.addEventListener("click", (event) => {
-      if (event.target === modal) modal.close();
+      if (event.target === modal) closeModal();
     });
-  }
-
-  if (modalClose && modal) {
-    modalClose.addEventListener("click", () => modal.close());
   }
 
   /* ------------------------------------------------------------------------
-     7. Copy Email & Honest Validated Contact Form
+     9. One-Click Email Copy + "Copied!" Toast Notification
      ------------------------------------------------------------------------ */
   const toast = $("#toast");
+  const toastText = $("#toastText");
+  const copyBtn = $("#copyEmail");
+  const copyBtnText = $("#copyEmailText");
   let toastTimer;
-  const showToast = (msg) => {
+  let btnResetTimer;
+
+  const showToast = (message) => {
     if (!toast) return;
-    toast.textContent = msg;
+    if (toastText) toastText.textContent = message;
     toast.classList.add("show");
     window.clearTimeout(toastTimer);
-    toastTimer = window.setTimeout(() => toast.classList.remove("show"), 2600);
+    toastTimer = window.setTimeout(() => toast.classList.remove("show"), 2500);
   };
 
-  const copyBtn = $("#copyEmail");
   if (copyBtn) {
     copyBtn.addEventListener("click", async () => {
       const email = "bhargavasood5@gmail.com";
@@ -709,92 +877,61 @@ document.addEventListener("DOMContentLoaded", () => {
         if (navigator.clipboard && window.isSecureContext) {
           await navigator.clipboard.writeText(email);
         } else {
-          const area = document.createElement("textarea");
-          area.value = email;
-          area.setAttribute("readonly", "");
-          area.style.position = "fixed";
-          area.style.opacity = "0";
-          document.body.append(area);
-          area.select();
+          const helper = document.createElement("textarea");
+          helper.value = email;
+          helper.setAttribute("readonly", "");
+          helper.style.position = "fixed";
+          helper.style.opacity = "0";
+          document.body.append(helper);
+          helper.select();
           document.execCommand("copy");
-          area.remove();
+          helper.remove();
         }
-        copyBtn.textContent = "Copied!";
-        showToast("Copied bhargavasood5@gmail.com to clipboard.");
-        window.setTimeout(() => { copyBtn.textContent = "Copy"; }, 2000);
+
+        copyBtn.classList.add("is-copied");
+        if (copyBtnText) copyBtnText.textContent = "Copied!";
+        showToast("Copied! bhargavasood5@gmail.com");
+
+        window.clearTimeout(btnResetTimer);
+        btnResetTimer = window.setTimeout(() => {
+          copyBtn.classList.remove("is-copied");
+          if (copyBtnText) copyBtnText.textContent = "Copy email address";
+        }, 2200);
       } catch {
         showToast(`Email: ${email}`);
       }
     });
   }
 
+  /* ------------------------------------------------------------------------
+     10. Mailto Contact Form Handler
+     ------------------------------------------------------------------------ */
   const contactForm = $("#contactForm");
   const formStatus = $("#formStatus");
-  const submitBtn = $("#submitBtn");
-  const submitBtnLabel = $("#submitBtnLabel");
 
-  if (contactForm && formStatus) {
-    contactForm.addEventListener("submit", async (event) => {
+  if (contactForm) {
+    contactForm.addEventListener("submit", (event) => {
       event.preventDefault();
-      formStatus.className = "form-status";
+      if (!contactForm.reportValidity()) return;
 
-      // Honeypot check
-      const hp = contactForm.querySelector('input[name="website"]');
-      if (hp && hp.value.trim() !== "") {
-        formStatus.textContent = "Submission blocked.";
-        formStatus.classList.add("is-error");
-        return;
-      }
+      const values = new FormData(contactForm);
+      const name = String(values.get("name") || "").trim();
+      const mobile = String(values.get("mobile") || "").trim();
+      const email = String(values.get("email") || "").trim();
+      const subject = String(values.get("subject") || "").trim();
+      const message = String(values.get("message") || "").trim();
 
-      if (!contactForm.checkValidity()) {
-        contactForm.reportValidity();
-        formStatus.textContent = "Please complete all required fields with a valid email address.";
-        formStatus.classList.add("is-error");
-        return;
-      }
-
-      const data = new FormData(contactForm);
-      const name = String(data.get("name") || "").trim();
-      const email = String(data.get("email") || "").trim();
-      const org = String(data.get("organisation") || "").trim();
-      const type = String(data.get("opportunityType") || "").trim();
-      const message = String(data.get("message") || "").trim();
-
-      if (submitBtn) submitBtn.disabled = true;
-      if (submitBtnLabel) submitBtnLabel.textContent = "Preparing draft...";
-      formStatus.textContent = "Preparing your email draft...";
-
-      const bodyLines = [
+      const body = [
         `Name: ${name}`,
+        `Mobile: ${mobile || "Not provided"}`,
         `Email: ${email}`,
-        `Organisation: ${org || "Not specified"}`,
-        `Opportunity Type: ${type}`,
         "",
         message
       ].join("\n");
 
-      let copied = false;
-      try {
-        if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(bodyLines);
-          copied = true;
-        }
-      } catch {
-        copied = false;
-      }
-
-      const subject = `[Portfolio Inquiry · ${type}] from ${name}`;
-      const mailtoUrl = `mailto:bhargavasood5@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines)}`;
-
-      window.setTimeout(() => {
-        if (submitBtn) submitBtn.disabled = false;
-        if (submitBtnLabel) submitBtnLabel.textContent = "Open Email Draft ↗";
-        formStatus.classList.add("is-success");
-        formStatus.textContent = copied
-          ? "Opening your email app (a backup copy of your message is also in your clipboard). No server submission occurred."
-          : "Opening your default email app addressed to bhargavasood5@gmail.com. No server submission occurred.";
-        window.location.href = mailtoUrl;
-      }, 220);
+      const mailto = `mailto:bhargavasood5@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      if (formStatus) formStatus.textContent = "Opening your email application…";
+      window.location.href = mailto;
     });
   }
 });
